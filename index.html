@@ -1986,6 +1986,11 @@
         <p>Mixtapes are culture, but they are also other people's recordings — most were made with uncleared samples and beats, and many are owned by artists and labels. The Archive preserves and lends them as a library; this site links to that library rather than hosting or selling anything. If you are an artist or rights holder and want a link changed or removed, see the <a href="#contact" data-view-link="contact">Contact page</a> — requests are taken seriously and handled promptly. Our <a href="#privacy" data-view-link="privacy">Privacy Policy</a> explains what this site does and doesn't collect.</p>
       </section>
 
+      <section class="page-view" id="view-playlists" hidden aria-label="My Playlists">
+  <h2 class="graffiti-title">My Playlists</h2>
+  <div id="lmPlaylistsRoot"></div>
+</section>
+
       <section class="page-view" id="view-privacy" hidden aria-label="Privacy Policy">
         <h2 class="graffiti-title">Privacy Policy</h2>
         <p class="updated">Last updated: December 4, 2026</p>
@@ -2015,6 +2020,10 @@
         <h3>Changes to this policy</h3>
         <p>If this policy changes, the new version will be posted on this page with a new “last updated” date. Continued use of the site after a change means the updated policy applies.</p>
         <h3>Questions</h3>
+        <h3>Playlists and optional accounts</h3>
+        <p>You can make playlists on Legendary Mixtapes without any account. Guest playlists are saved only in your own browser on your own device — they are never sent to Legendary Mixtapes.</p>
+        <p>Accounts are optional. If you choose to create one (email and password, or Google sign-in), the only things stored are your email address and your playlists: each playlist’s name and references to tracks already in the catalog (which tape, and which track on it). No audio is stored, and your listening is not tracked. Signing in backs your playlists up so they sync across your devices; signing out leaves the copy on your device in place. You can delete your account at any time from the My Playlists page, which deletes the account and its backed-up playlists.</p>
+        <p>Sharing a playlist creates a link that carries the playlist’s name and track references in the link itself. Anyone who opens that link can import that playlist.</p>
         <p>Anything about privacy — or anything else about the site — can be raised by emailing <a href="mailto:legendarymixtapesofficial@gmail.com">legendarymixtapesofficial@gmail.com</a>, or through the <a href="#contact" data-view-link="contact">Contact page</a>.</p>
       </section>
 
@@ -3944,7 +3953,7 @@
       // showing (clearEmbedFallback), and hides the bar. It also
       // bumps loadToken now, so a track list still loading when
       // either Close is hit cannot start playback after the stop.
-      function hidePlayer(){ loadToken++; if (radioOn) setRadio(false); try{ playerAudio.pause(); }catch(e){} playerAudio.removeAttribute('src'); playerAudio.load(); playerBar.classList.remove('show'); document.body.classList.remove('has-player'); currentId = null; playlist = []; needsTapStart = false; clearEmbedFallback(); mmClearMediaSession(); markPlayingButtons(); syncPlayerSpace(); }
+      function hidePlayer(){ if (window.__lmQueueStop) window.__lmQueueStop(); loadToken++; if (radioOn) setRadio(false); try{ playerAudio.pause(); }catch(e){} playerAudio.removeAttribute('src'); playerAudio.load(); playerBar.classList.remove('show'); document.body.classList.remove('has-player'); currentId = null; playlist = []; needsTapStart = false; clearEmbedFallback(); mmClearMediaSession(); markPlayingButtons(); syncPlayerSpace(); }
       document.getElementById('playerClose').addEventListener('click', hidePlayer);
       if (window.ResizeObserver){ new ResizeObserver(function(){ syncPlayerSpace(); }).observe(playerBar); }
       window.addEventListener('resize', syncPlayerSpace);
@@ -3974,9 +3983,9 @@
       }
       playerAudio.addEventListener('play', markPlayingButtons);
       playerAudio.addEventListener('pause', markPlayingButtons);
-      playerAudio.addEventListener('ended', function(){ if (radioOn){ radioNext(); return; } if (playlistIdx < playlist.length - 1) playTrack(playlistIdx + 1); });
-      playerPrev.addEventListener('click', function(){ if (radioOn){ radioPrev(); return; } if (playlistIdx > 0) playTrack(playlistIdx - 1); });
-      playerNext.addEventListener('click', function(){ if (radioOn){ radioNext(); return; } if (playlistIdx < playlist.length - 1) playTrack(playlistIdx + 1); });
+      playerAudio.addEventListener('ended', function(){ if (window.__lmQueueActive && window.__lmQueueActive()){ window.__lmQueueEnded(); return; } if (radioOn){ radioNext(); return; } if (playlistIdx < playlist.length - 1) playTrack(playlistIdx + 1); });
+      playerPrev.addEventListener('click', function(){ if (window.__lmQueueActive && window.__lmQueueActive()){ window.__lmQueuePrev(); return; } if (radioOn){ radioPrev(); return; } if (playlistIdx > 0) playTrack(playlistIdx - 1); });
+      playerNext.addEventListener('click', function(){ if (window.__lmQueueActive && window.__lmQueueActive()){ window.__lmQueueNext(); return; } if (radioOn){ radioNext(); return; } if (playlistIdx < playlist.length - 1) playTrack(playlistIdx + 1); });
 
       // ——— Build 123: the bar's own Play/Pause, seek and time ———
       // Play/Pause is a real button in the transport cluster
@@ -4113,8 +4122,8 @@
         var mmHandlers = {
           play: function(){ if (playerAudio.src) resumePlayback(); },
           pause: function(){ try { playerAudio.pause(); } catch (e) {} },
-          previoustrack: function(){ if (radioOn){ radioPrev(); return; } if (playlistIdx > 0) playTrack(playlistIdx - 1); },
-          nexttrack: function(){ if (radioOn){ radioNext(); return; } if (playlistIdx < playlist.length - 1) playTrack(playlistIdx + 1); },
+          previoustrack: function(){ if (window.__lmQueueActive && window.__lmQueueActive()){ window.__lmQueuePrev(); return; } if (radioOn){ radioPrev(); return; } if (playlistIdx > 0) playTrack(playlistIdx - 1); },
+          nexttrack: function(){ if (window.__lmQueueActive && window.__lmQueueActive()){ window.__lmQueueNext(); return; } if (radioOn){ radioNext(); return; } if (playlistIdx < playlist.length - 1) playTrack(playlistIdx + 1); },
           seekbackward: function(details){
             var skip = (details && details.seekOffset) || 10;
             try { playerAudio.currentTime = Math.max(0, (playerAudio.currentTime || 0) - skip); } catch (e) {}
@@ -4349,6 +4358,7 @@
         syncPlayerSpace();
       }
       function playById(id, title, artist, opts){
+        if (window.__lmQueueStop) window.__lmQueueStop();
         var isRadioPlay = !!(opts && opts.radio);
         // Build 116: playing any tape by hand turns Radio off;
         // Radio's own picks pass { radio: true } to stay on.
@@ -6194,5 +6204,748 @@
         });
       })();
     </script>
-  </body>
+  <!-- ===== Legendary Mixtapes: My Playlists + optional accounts (preview Dec 25, 2026) =====
+     Guest playlists live in localStorage. Accounts are config-driven:
+     paste the Firebase web config into FIREBASE_CONFIG below to turn
+     sign-in on; while it holds placeholders the account buttons show
+     "Accounts coming soon" and guest playlists work fully. -->
+<style>
+  .lm-pl-add{ display:inline-flex; align-items:center; gap:4px; margin-top:8px; padding:7px 12px;
+    border:1.5px solid var(--gold); border-radius:999px; color:var(--gold-hi); font-size:.82rem; font-weight:800;
+    background:rgba(233,188,79,.10); cursor:pointer; line-height:1; }
+  .lm-pl-add:hover{ background:rgba(233,188,79,.22); }
+  .lm-pl-add.is-off{ border-color:var(--line); color:var(--muted); background:transparent; cursor:not-allowed; }
+  .lm-pl-reason{ display:block; margin-top:6px; font-size:.78rem; color:var(--muted); }
+  .modal-tracks li{ position:relative; padding-right:44px; }
+  .lm-track-add{ position:absolute; right:2px; top:50%; transform:translateY(-50%); width:34px; height:34px;
+    border-radius:50%; border:1.5px solid var(--gold); background:rgba(233,188,79,.10); color:var(--gold-hi);
+    font-size:1.05rem; font-weight:800; cursor:pointer; line-height:1; }
+  .lm-track-add:hover{ background:rgba(233,188,79,.25); }
+  .lm-modal-pl-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px; }
+  .lm-pl-overlay{ position:fixed; inset:0; z-index:120; background:rgba(0,0,0,.72); display:flex;
+    align-items:flex-end; justify-content:center; padding:0; }
+  @media (min-width:640px){ .lm-pl-overlay{ align-items:center; padding:20px; } }
+  .lm-pl-sheet{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-top:3px solid var(--gold);
+    border-radius:14px 14px 0 0; width:100%; max-width:520px; max-height:88vh; overflow:auto; padding:20px; box-shadow:var(--shadow); }
+  @media (min-width:640px){ .lm-pl-sheet{ border-radius:14px; } }
+  .lm-pl-sheet h3{ margin:0 0 6px; font-size:1.25rem; }
+  .lm-pl-sheet .sub{ color:var(--muted); margin:0 0 14px; font-size:.92rem; }
+  .lm-pl-pick{ display:flex; width:100%; justify-content:space-between; gap:10px; text-align:left; font:inherit;
+    background:var(--surface2); color:var(--ink); border:1px solid var(--line); border-radius:10px;
+    padding:13px 14px; margin:0 0 9px; cursor:pointer; font-weight:700; }
+  .lm-pl-pick span{ color:var(--muted); font-weight:600; font-size:.85rem; }
+  .lm-pl-pick:hover{ border-color:var(--gold); }
+  .lm-pl-newrow{ display:flex; gap:9px; margin-top:14px; }
+  .lm-pl-input{ flex:1; min-width:0; font:inherit; padding:12px; border-radius:10px; border:1.5px solid var(--line);
+    background:var(--bg); color:var(--ink); }
+  .lm-pl-btn{ font:inherit; font-weight:800; border-radius:999px; padding:11px 18px; border:1.5px solid var(--gold);
+    background:var(--gold); color:#221a05; cursor:pointer; }
+  .lm-pl-btn.ghost{ background:transparent; color:var(--gold-hi); }
+  .lm-pl-btn.danger{ background:transparent; border-color:#c0392b; color:#e88; }
+  .lm-pl-btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .lm-pl-close{ float:right; background:none; border:none; color:var(--muted); font-size:1.3rem; cursor:pointer; padding:2px 6px; }
+  .lm-pl-toast{ position:fixed; left:50%; bottom:24px; transform:translateX(-50%);
+    z-index:130; background:#1c1c1c; color:#f5d67b; border:1.5px solid var(--gold); border-radius:999px;
+    padding:11px 20px; font-weight:700; font-size:.92rem; max-width:92vw; text-align:center; box-shadow:var(--shadow); }
+  body.has-player .lm-pl-toast{ bottom:calc(var(--player-h,132px) + 18px); }
+  .lm-pl-head{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:6px 0 14px; }
+  .lm-pl-head .spacer{ flex:1; }
+  .lm-pl-note{ color:var(--muted); max-width:44rem; }
+  .lm-pl-cards{ display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
+  @media (min-width:640px){ .lm-pl-cards{ grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:960px){ .lm-pl-cards{ grid-template-columns:repeat(3,1fr); } }
+  .lm-pl-card{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow); }
+  .lm-pl-card h3{ margin:0 0 4px; font-size:1.2rem; overflow-wrap:anywhere; }
+  .lm-pl-card .meta{ color:var(--muted); font-size:.88rem; margin:0 0 14px; }
+  .lm-pl-card .row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .lm-pl-card .row .lm-pl-btn{ padding:9px 14px; font-size:.9rem; }
+  .lm-pl-tracks{ list-style:none; margin:14px 0; padding:0; }
+  .lm-pl-tracks li{ display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--line);
+    border-radius:10px; padding:10px 12px; margin:0 0 8px; }
+  .lm-pl-tracks li.playing{ border-color:var(--gold); background:rgba(233,188,79,.10); }
+  .lm-pl-tracks .tmain{ flex:1; min-width:0; }
+  .lm-pl-tracks .ttitle{ font-weight:700; overflow-wrap:anywhere; }
+  .lm-pl-tracks .tsub{ color:var(--muted); font-size:.82rem; overflow-wrap:anywhere;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .lm-pl-iconbtn{ font:inherit; width:38px; height:38px; flex:0 0 auto; border-radius:50%; border:1.5px solid var(--line);
+    background:var(--surface2); color:var(--ink); cursor:pointer; font-size:.95rem; line-height:1; }
+  .lm-pl-iconbtn:hover{ border-color:var(--gold); color:var(--gold-hi); }
+  .lm-pl-iconbtn:disabled{ opacity:.35; cursor:not-allowed; }
+  .lm-pl-iconbtn.on{ border-color:var(--gold); background:var(--gold); color:#221a05; font-weight:800; }
+  .lm-pl-controls{ display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:12px 0; }
+  .lm-pl-auth label{ display:block; font-weight:700; margin:12px 0 5px; font-size:.92rem; }
+  .lm-pl-auth .lm-pl-input{ width:100%; box-sizing:border-box; }
+  .lm-pl-auth .row{ display:flex; flex-wrap:wrap; gap:9px; margin-top:16px; }
+  .lm-pl-err{ color:#e88; font-size:.9rem; margin-top:10px; }
+  .lm-pl-ok{ color:#9d9; font-size:.9rem; margin-top:10px; }
+  .lm-nav-playlists{ font:inherit; font-size:1.08rem; font-weight:700; color:var(--ink); border:1.5px solid var(--gold);
+    background:rgba(233,188,79,.10); border-radius:999px; padding:14px 22px; min-height:56px; cursor:pointer;
+    display:inline-flex; align-items:center; white-space:nowrap; }
+  .lm-nav-playlists:hover{ background:rgba(233,188,79,.22); }
+</style>
+
+
+
+<script>
+(function(){
+  'use strict';
+  /* ===== Firebase config (paste the real web config here to turn accounts on) ===== */
+  var FIREBASE_CONFIG = {
+    apiKey: 'PASTE_FIREBASE_API_KEY',
+    authDomain: 'PASTE_PROJECT_ID.firebaseapp.com',
+    projectId: 'PASTE_PROJECT_ID',
+    storageBucket: 'PASTE_PROJECT_ID.appspot.com',
+    messagingSenderId: 'PASTE_SENDER_ID',
+    appId: 'PASTE_APP_ID'
+  };
+  var accountsOn = FIREBASE_CONFIG.apiKey.indexOf('PASTE_') !== 0;
+
+  var LS_KEY = 'lm-playlists-v1';
+  var TAPES = window.MM_TAPES || [];
+  var TRACKLISTS = window.MM_TRACKLISTS || {};
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function uid(){ return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  function tapeIdFromUrl(url){ var m = String(url||'').match(/archive\.org\/details\/([^/?#]+)/);
+    return m ? decodeURIComponent(m[1]) : null; }
+  function isSearchOnly(t){ return !!t && !t.dl && !t.stream &&
+    (t.format === 'Search Archive.org' || String(t.url||'').indexOf('/search?') !== -1); }
+  /* Only tapes that stream in this site's own player can queue. */
+  function queueBlockReason(t){
+    if (!t) return 'This tape can’t be added to a playlist.';
+    if (isSearchOnly(t)) return 'Search-only tape — it doesn’t stream here yet, so it can’t go in a playlist.';
+    if (t.stream) return 'This tape streams on ' + t.stream.src + ', not in this site’s player, so it can’t go in a playlist.';
+    if (!tapeIdFromUrl(t.url)) return 'This tape doesn’t stream in this site’s player, so it can’t go in a playlist.';
+    return null;
+  }
+
+  /* ===== Store (guest: localStorage; signed-in: + Firestore backup) ===== */
+  var store = { playlists: [] };
+  try { var raw = localStorage.getItem(LS_KEY);
+    if (raw){ var parsed = JSON.parse(raw); if (parsed && parsed.playlists) store = parsed; } } catch(e){}
+  function saveLocal(){ try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch(e){} }
+  function save(){ saveLocal(); if (fb.user) fbPush(); }
+  function getPlaylist(id){ for (var i=0;i<store.playlists.length;i++)
+    if (store.playlists[i].id === id) return store.playlists[i]; return null; }
+  function createPlaylist(name){
+    var p = { id: uid(), name: (name||'').trim() || 'My Playlist', created: Date.now(), tracks: [] };
+    store.playlists.push(p); save(); return p;
+  }
+  /* Track ref: { tape: catalog index, id: archive id, ti: track index, title } — references only, no audio. */
+  function addRefs(playlist, refs){
+    var added = 0;
+    refs.forEach(function(r){
+      var dup = playlist.tracks.some(function(x){ return x.id === r.id && x.ti === r.ti; });
+      if (!dup){ playlist.tracks.push(r); added++; }
+    });
+    save(); return added;
+  }
+  function wholeTapeRefs(idx){
+    var t = TAPES[idx]; var id = tapeIdFromUrl(t.url);
+    var songs = TRACKLISTS[idx];
+    if (songs && songs.length)
+      return Promise.resolve(songs.map(function(s,i){ return { tape: idx, id: id, ti: i, title: s }; }));
+    return resolveTapeFiles(id).then(function(files){
+      return files.map(function(f,i){ return { tape: idx, id: id, ti: i, title: f.label }; });
+    });
+  }
+
+  /* ===== Resolve a track ref to a streamable file (same rules as the site player) ===== */
+  var fileCache = {};
+  function cleanLabel(name){
+    return String(name||'').replace(/\.[a-z0-9]+$/i,'').replace(/[_-]+/g,' ').trim();
+  }
+  function resolveTapeFiles(id){
+    if (fileCache[id]) return fileCache[id];
+    var metaUrl = 'https://archive.org/metadata/' + encodeURIComponent(id);
+    /* Same route as the site player: fetch first, JSONP fallback (the
+       Archive metadata endpoint sends no CORS header, so fetch alone
+       fails in the browser). */
+    fileCache[id] = fetch(metaUrl).then(function(r){ if (!r.ok) throw new Error('metadata'); return r.json(); })
+      .catch(function(){ return new Promise(function(resolve, reject){
+        var cb = '__lmMeta' + Math.random().toString(36).slice(2,9);
+        var script = document.createElement('script');
+        var timer = setTimeout(function(){ cleanup(); reject(new Error('jsonp')); }, 20000);
+        function cleanup(){ clearTimeout(timer); try { delete window[cb]; } catch(e){}
+          if (script.parentNode) script.parentNode.removeChild(script); }
+        window[cb] = function(data){ cleanup(); resolve(data); };
+        script.onerror = function(){ cleanup(); reject(new Error('jsonp')); };
+        script.src = metaUrl + '?callback=' + cb;
+        document.head.appendChild(script);
+      }); })
+      .then(function(data){
+        var files = (data && data.files) || [];
+        var audio = files.filter(function(f){ return f && f.name &&
+          /\.(mp3|ogg|oga|m4a|flac|wav)$/i.test(f.name) && !/_files\.|_meta\.|_text\.pdf/i.test(f.name); });
+        var prio = function(n){ if(/\.mp3$/i.test(n)) return 4; if(/\.m4a$/i.test(n)) return 3;
+          if(/\.(ogg|oga)$/i.test(n)) return 2; if(/\.flac$/i.test(n)) return 1; return 0; };
+        var byKey = {};
+        audio.forEach(function(f){ var key = String(f.name).replace(/\.[a-z0-9]+$/i,'').toLowerCase();
+          if (!byKey[key] || prio(f.name) > prio(byKey[key].name)) byKey[key] = f; });
+        var chosen = Object.keys(byKey).map(function(k){ return byKey[k]; });
+        chosen.sort(function(a,b){ return String(a.name).localeCompare(String(b.name), undefined, {numeric:true}); });
+        return chosen.map(function(f){
+          var path = String(f.name).split('/').map(function(s){ return encodeURIComponent(s); }).join('/');
+          return { label: cleanLabel(String(f.name).split('/').pop()),
+                   src: 'https://archive.org/download/' + encodeURIComponent(id) + '/' + path };
+        });
+      });
+    return fileCache[id];
+  }
+  function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+  function resolveRef(ref){
+    return resolveTapeFiles(ref.id).then(function(files){
+      if (!files.length) return null;
+      var want = norm(ref.title);
+      for (var i=0;i<files.length;i++) if (norm(files[i].label) === want) return files[i];
+      for (var j=0;j<files.length;j++){ var n = norm(files[j].label);
+        if (n && want && (n.indexOf(want) !== -1 || want.indexOf(n) !== -1)) return files[j]; }
+      return files[Math.min(ref.ti || 0, files.length - 1)];
+    });
+  }
+
+  /* ===== Toast ===== */
+  var toastTimer = null;
+  function toast(msg){
+    var old = document.querySelector('.lm-pl-toast'); if (old) old.remove();
+    var el = document.createElement('div'); el.className = 'lm-pl-toast'; el.textContent = msg;
+    document.body.appendChild(el);
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.remove(); }, 3200);
+  }
+
+  /* ===== Picker sheet (add to playlist / sign in) ===== */
+  function openSheet(html){
+    closeSheet();
+    var ov = document.createElement('div'); ov.className = 'lm-pl-overlay'; ov.id = 'lmSheet';
+    ov.innerHTML = '<div class="lm-pl-sheet" role="dialog" aria-modal="true">' +
+      '<button type="button" class="lm-pl-close" aria-label="Close">✕</button>' + html + '</div>';
+    document.body.appendChild(ov);
+    ov.querySelector('.lm-pl-close').addEventListener('click', closeSheet);
+    ov.addEventListener('click', function(e){ if (e.target === ov) closeSheet(); });
+    return ov;
+  }
+  function closeSheet(){ var ov = document.getElementById('lmSheet'); if (ov) ov.remove(); }
+
+  function openPicker(refsPromise, whatLabel){
+    var list = store.playlists.map(function(p){
+      return '<button type="button" class="lm-pl-pick" data-pick="' + p.id + '">' + esc(p.name) +
+        '<span>' + p.tracks.length + (p.tracks.length === 1 ? ' track' : ' tracks') + '</span></button>';
+    }).join('');
+    var ov = openSheet('<h3>Add to playlist</h3><p class="sub">' + esc(whatLabel) + '</p>' +
+      (list || '<p class="sub">No playlists yet — make your first one below.</p>') +
+      '<div class="lm-pl-newrow"><input class="lm-pl-input" id="lmNewName" type="text" maxlength="80" ' +
+      'placeholder="New playlist name" aria-label="New playlist name">' +
+      '<button type="button" class="lm-pl-btn" id="lmNewBtn">Create &amp; add</button></div>');
+    function finish(playlist){
+      refsPromise.then(function(refs){
+        var added = addRefs(playlist, refs);
+        closeSheet();
+        toast(added ? ('Added ' + added + (added===1?' track':' tracks') + ' to “' + playlist.name + '”')
+                    : ('Already in “' + playlist.name + '”'));
+        renderPlaylists();
+      }).catch(function(){ toast('Couldn’t load that tape’s tracks — try again.'); });
+    }
+    ov.querySelectorAll('[data-pick]').forEach(function(b){
+      b.addEventListener('click', function(){ finish(getPlaylist(b.getAttribute('data-pick'))); });
+    });
+    ov.querySelector('#lmNewBtn').addEventListener('click', function(){
+      finish(createPlaylist(ov.querySelector('#lmNewName').value));
+    });
+    var inp = ov.querySelector('#lmNewName');
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') ov.querySelector('#lmNewBtn').click(); });
+  }
+
+  /* ===== + Playlist buttons on cards and in the tape pop-up ===== */
+  function decorateCards(root){
+    (root || document).querySelectorAll('.card[data-tape-idx]:not([data-lm-pl])').forEach(function(card){
+      card.setAttribute('data-lm-pl', '1');
+      var idx = parseInt(card.getAttribute('data-tape-idx'), 10);
+      var t = TAPES[idx]; if (!t) return;
+      var body = card.querySelector('.body') || card;
+      var reason = queueBlockReason(t);
+      var btn = document.createElement('span');
+      btn.className = 'lm-pl-add' + (reason ? ' is-off' : '');
+      btn.textContent = '+ Playlist';
+      btn.setAttribute('role', 'button');
+      btn.setAttribute('aria-label', reason ? ('Can’t add to a playlist: ' + reason)
+                                            : ('Add ' + t.title + ' to a playlist'));
+      if (reason) btn.title = reason;
+      btn.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        if (reason){ toast(reason); return; }
+        openPicker(wholeTapeRefs(idx), 'Whole tape: ' + t.title + ' — ' + t.artist);
+      });
+      body.appendChild(btn);
+    });
+  }
+  function decorateModal(){
+    var content = document.getElementById('tapeModalContent');
+    var mt = window.__mmModalTape;
+    if (!content || !mt || content.getAttribute('data-lm-pl-idx') === String(mt.idx)) return;
+    content.setAttribute('data-lm-pl-idx', String(mt.idx));
+    var idx = mt.idx, t = TAPES[idx]; if (!t) return;
+    var reason = queueBlockReason(t);
+    var actions = content.querySelector('.actions');
+    if (actions){
+      var row = document.createElement('div'); row.className = 'lm-modal-pl-row';
+      if (reason){
+        row.innerHTML = '<span class="lm-pl-add is-off" aria-disabled="true">+ Playlist</span>' +
+          '<span class="lm-pl-reason">' + esc(reason) + '</span>';
+      } else {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn btn-ghost'; b.textContent = '+ Playlist — whole tape';
+        b.addEventListener('click', function(){
+          openPicker(wholeTapeRefs(idx), 'Whole tape: ' + t.title + ' — ' + t.artist);
+        });
+        row.appendChild(b);
+      }
+      actions.parentNode.insertBefore(row, actions.nextSibling);
+    }
+    if (!reason){
+      content.querySelectorAll('.modal-tracks li').forEach(function(li, i){
+        var title = li.textContent.trim();
+        var add = document.createElement('button');
+        add.type = 'button'; add.className = 'lm-track-add'; add.textContent = '+';
+        add.setAttribute('aria-label', 'Add “' + title + '” to a playlist');
+        add.addEventListener('click', function(){
+          openPicker(Promise.resolve([{ tape: idx, id: tapeIdFromUrl(t.url), ti: i, title: title }]),
+                     title + ' — ' + t.artist);
+        });
+        li.appendChild(add);
+      });
+    }
+  }
+  var mo = new MutationObserver(function(){ decorateCards(); decorateModal(); });
+  mo.observe(document.body, { childList: true, subtree: true });
+
+  /* ===== My Playlists view ===== */
+  var root = document.getElementById('lmPlaylistsRoot');
+  var openPlaylistId = null;
+  function accountLine(){
+    if (!accountsOn)
+      return '<p class="lm-pl-note">Playlists save right on this device — no account needed. ' +
+        'Accounts to back them up and sync across devices are <strong>coming soon</strong>.</p>' +
+        '<div class="lm-pl-controls"><button type="button" class="lm-pl-btn ghost" id="lmSignInBtn" disabled ' +
+        'title="Accounts coming soon">Sign in — coming soon</button></div>';
+    if (fb.user)
+      return '<p class="lm-pl-note">Signed in as <strong>' + esc(fb.user.email || '') +
+        '</strong> — playlists back up to your account and sync across devices.</p>' +
+        '<div class="lm-pl-controls"><button type="button" class="lm-pl-btn ghost" id="lmSignOutBtn">Sign out</button>' +
+        '<button type="button" class="lm-pl-btn danger" id="lmDeleteAcctBtn">Delete account</button></div>';
+    return '<p class="lm-pl-note">Playlists save right on this device — no account needed. ' +
+      'Sign in only if you want them backed up and synced across devices.</p>' +
+      '<div class="lm-pl-controls"><button type="button" class="lm-pl-btn" id="lmSignInBtn">Sign in / Create account</button></div>';
+  }
+  function renderPlaylists(){
+    if (!root) return;
+    var p = openPlaylistId ? getPlaylist(openPlaylistId) : null;
+    if (p){ renderDetail(p); return; }
+    openPlaylistId = null;
+    var cards = store.playlists.map(function(pl){
+      return '<div class="lm-pl-card"><h3>' + esc(pl.name) + '</h3>' +
+        '<p class="meta">' + pl.tracks.length + (pl.tracks.length===1?' track':' tracks') + '</p>' +
+        '<div class="row"><button type="button" class="lm-pl-btn" data-open="' + pl.id + '">Open</button>' +
+        '<button type="button" class="lm-pl-btn ghost" data-play="' + pl.id + '"' +
+          (pl.tracks.length ? '' : ' disabled') + '>▶ Play</button>' +
+        '<button type="button" class="lm-pl-btn ghost" data-share="' + pl.id + '">Share</button></div></div>';
+    }).join('');
+    root.innerHTML = accountLine() +
+      '<div class="lm-pl-newrow" style="max-width:520px"><input class="lm-pl-input" id="lmCreateName" ' +
+      'type="text" maxlength="80" placeholder="New playlist name" aria-label="New playlist name">' +
+      '<button type="button" class="lm-pl-btn" id="lmCreateBtn">+ New playlist</button></div>' +
+      (cards ? '<div class="lm-pl-cards">' + cards + '</div>'
+             : '<p class="lm-pl-note" style="margin-top:18px">No playlists yet. Tap <strong>+ Playlist</strong> ' +
+               'on any tape that streams here, or make one above and add tracks from a tape’s tracklist. ' +
+               'Only tapes that stream in this site’s player can go in a playlist — search-only tapes and ' +
+               'tapes that stream on Audiomack or SoundCloud can’t queue here.</p>');
+    wireAccountButtons();
+    root.querySelector('#lmCreateBtn').addEventListener('click', function(){
+      var pl = createPlaylist(root.querySelector('#lmCreateName').value);
+      openPlaylistId = pl.id; renderPlaylists();
+    });
+    root.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click', function(){
+      openPlaylistId = b.getAttribute('data-open'); renderPlaylists(); }); });
+    root.querySelectorAll('[data-play]').forEach(function(b){ b.addEventListener('click', function(){
+      var pl = getPlaylist(b.getAttribute('data-play')); if (pl) playPlaylist(pl, 0); }); });
+    root.querySelectorAll('[data-share]').forEach(function(b){ b.addEventListener('click', function(){
+      var pl = getPlaylist(b.getAttribute('data-share')); if (pl) sharePlaylist(pl); }); });
+  }
+  function renderDetail(p){
+    var q = queue.playlistId === p.id ? queue : null;
+    var rows = p.tracks.map(function(r, i){
+      var t = TAPES[r.tape] || {};
+      var playing = q && q.order[q.pos] === i;
+      return '<li class="' + (playing ? 'playing' : '') + '">' +
+        '<button type="button" class="lm-pl-iconbtn" data-tplay="' + i + '" aria-label="Play ' + esc(r.title) + '">' +
+          (playing ? '▶' : '▷') + '</button>' +
+        '<div class="tmain"><div class="ttitle">' + esc(r.title) + '</div>' +
+        '<div class="tsub">' + esc(t.artist || '') + ' — ' + esc(t.title || '') + '</div></div>' +
+        '<button type="button" class="lm-pl-iconbtn" data-up="' + i + '"' + (i===0?' disabled':'') +
+          ' aria-label="Move up">↑</button>' +
+        '<button type="button" class="lm-pl-iconbtn" data-down="' + i + '"' +
+          (i===p.tracks.length-1?' disabled':'') + ' aria-label="Move down">↓</button>' +
+        '<button type="button" class="lm-pl-iconbtn" data-remove="' + i + '" aria-label="Remove from playlist">✕</button></li>';
+    }).join('');
+    root.innerHTML =
+      '<div class="lm-pl-head"><button type="button" class="lm-pl-btn ghost" id="lmBack">← All playlists</button>' +
+      '<span class="spacer"></span>' +
+      '<button type="button" class="lm-pl-btn ghost" id="lmRename">Rename</button>' +
+      '<button type="button" class="lm-pl-btn ghost" id="lmShare">Share</button>' +
+      '<button type="button" class="lm-pl-btn danger" id="lmDelete">Delete playlist</button></div>' +
+      '<h3 style="font-size:1.6rem;margin:0 0 4px">' + esc(p.name) + '</h3>' +
+      '<p class="lm-pl-note">' + p.tracks.length + (p.tracks.length===1?' track':' tracks') +
+        (fb.user ? ' · backed up to your account' : ' · saved on this device') + '</p>' +
+      '<div class="lm-pl-controls">' +
+        '<button type="button" class="lm-pl-btn" id="lmPlayAll"' + (p.tracks.length?'':' disabled') + '>▶ Play</button>' +
+        '<button type="button" class="lm-pl-iconbtn' + (queue.shuffle?' on':'') + '" id="lmShuffle" ' +
+          'aria-pressed="' + queue.shuffle + '" aria-label="Shuffle" title="Shuffle">⇄</button>' +
+        '<button type="button" class="lm-pl-iconbtn' + (queue.repeat!=='off'?' on':'') + '" id="lmRepeat" ' +
+          'aria-label="Repeat: ' + queue.repeat + '" title="Repeat: ' + queue.repeat + '">↻' +
+          (queue.repeat==='one' ? '¹' : '') + '</button>' +
+        '<span class="lm-pl-note" id="lmQueueState">' +
+          (queue.shuffle ? 'Shuffle on' : 'Shuffle off') + ' · Repeat ' + queue.repeat + '</span></div>' +
+      (rows ? '<ol class="lm-pl-tracks">' + rows + '</ol>'
+            : '<p class="lm-pl-note">Nothing here yet. Tap <strong>+ Playlist</strong> on a tape, or the ' +
+              '<strong>+</strong> next to a song in a tape’s tracklist.</p>');
+    root.querySelector('#lmBack').addEventListener('click', function(){ openPlaylistId = null; renderPlaylists(); });
+    root.querySelector('#lmPlayAll').addEventListener('click', function(){ playPlaylist(p, 0); });
+    root.querySelector('#lmShuffle').addEventListener('click', function(){
+      queue.shuffle = !queue.shuffle; if (queue.playlistId === p.id) rebuildOrder(); renderPlaylists(); });
+    root.querySelector('#lmRepeat').addEventListener('click', function(){
+      queue.repeat = queue.repeat === 'off' ? 'all' : (queue.repeat === 'all' ? 'one' : 'off');
+      renderPlaylists(); });
+    root.querySelector('#lmShare').addEventListener('click', function(){ sharePlaylist(p); });
+    root.querySelector('#lmRename').addEventListener('click', function(){
+      var ov = openSheet('<h3>Rename playlist</h3><div class="lm-pl-newrow">' +
+        '<input class="lm-pl-input" id="lmRenameInput" type="text" maxlength="80" value="' + esc(p.name) + '">' +
+        '<button type="button" class="lm-pl-btn" id="lmRenameSave">Save</button></div>');
+      ov.querySelector('#lmRenameSave').addEventListener('click', function(){
+        var v = ov.querySelector('#lmRenameInput').value.trim();
+        if (v){ p.name = v; save(); } closeSheet(); renderPlaylists();
+      });
+    });
+    root.querySelector('#lmDelete').addEventListener('click', function(){
+      var ov = openSheet('<h3>Delete “' + esc(p.name) + '”?</h3>' +
+        '<p class="sub">The playlist goes away. The tapes stay in the crates.</p>' +
+        '<div class="lm-pl-controls"><button type="button" class="lm-pl-btn danger" id="lmDeleteYes">Delete</button>' +
+        '<button type="button" class="lm-pl-btn ghost" id="lmDeleteNo">Keep it</button></div>');
+      ov.querySelector('#lmDeleteNo').addEventListener('click', closeSheet);
+      ov.querySelector('#lmDeleteYes').addEventListener('click', function(){
+        store.playlists = store.playlists.filter(function(x){ return x.id !== p.id; });
+        if (fb.user && fb.db) fbDoc().doc(p.id).delete().catch(function(){});
+        save(); closeSheet(); openPlaylistId = null; renderPlaylists(); toast('Playlist deleted');
+      });
+    });
+    root.querySelectorAll('[data-tplay]').forEach(function(b){ b.addEventListener('click', function(){
+      playPlaylist(p, parseInt(b.getAttribute('data-tplay'),10)); }); });
+    root.querySelectorAll('[data-remove]').forEach(function(b){ b.addEventListener('click', function(){
+      p.tracks.splice(parseInt(b.getAttribute('data-remove'),10),1); save(); renderPlaylists(); }); });
+    root.querySelectorAll('[data-up]').forEach(function(b){ b.addEventListener('click', function(){
+      var i = parseInt(b.getAttribute('data-up'),10);
+      var tmp = p.tracks[i-1]; p.tracks[i-1] = p.tracks[i]; p.tracks[i] = tmp; save(); renderPlaylists(); }); });
+    root.querySelectorAll('[data-down]').forEach(function(b){ b.addEventListener('click', function(){
+      var i = parseInt(b.getAttribute('data-down'),10);
+      var tmp = p.tracks[i+1]; p.tracks[i+1] = p.tracks[i]; p.tracks[i] = tmp; save(); renderPlaylists(); }); });
+  }
+
+  /* ===== Share links: #playlist/<base64url name + track refs> ===== */
+  function encodeShare(p){
+    var payload = { n: p.name, t: p.tracks.map(function(r){ return [r.tape, r.ti, r.title]; }) };
+    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+      .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    return location.origin + location.pathname + '#playlist/' + b64;
+  }
+  function decodeShare(code){
+    var b64 = code.replace(/-/g,'+').replace(/_/g,'/');
+    while (b64.length % 4) b64 += '=';
+    var payload = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    var tracks = (payload.t || []).map(function(a){
+      var t = TAPES[a[0]]; if (!t || queueBlockReason(t)) return null;
+      return { tape: a[0], id: tapeIdFromUrl(t.url), ti: a[1], title: a[2] };
+    }).filter(Boolean);
+    return { name: String(payload.n || 'Shared playlist').slice(0,80), tracks: tracks };
+  }
+  function sharePlaylist(p){
+    var url = encodeShare(p);
+    function done(){ toast('Share link copied — anyone who opens it gets this playlist'); }
+    if (navigator.share){ navigator.share({ title: p.name + ' — Legendary Mixtapes', url: url }).catch(function(){}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(url).then(done, function(){ prompt('Copy this share link:', url); });
+    else prompt('Copy this share link:', url);
+  }
+  function importSharedFromHash(){
+    var m = String(location.hash || '').match(/^#playlist\/([A-Za-z0-9_-]+)$/);
+    if (!m) return false;
+    try {
+      var shared = decodeShare(m[1]);
+      var p = createPlaylist(shared.name);
+      addRefs(p, shared.tracks);
+      openPlaylistId = p.id;
+      showPlaylistsView(true);
+      toast('Imported “' + p.name + '” — ' + p.tracks.length + ' tracks, saved to My Playlists');
+      return true;
+    } catch(e){ return false; }
+  }
+
+  /* ===== Queue playback through the existing bottom player ===== */
+  var queue = { active:false, playlistId:null, name:'', items:[], order:[], pos:0,
+                shuffle:false, repeat:'off' };
+  var audio = document.getElementById('playerAudio');
+  function rebuildOrder(){
+    var current = queue.order.length ? queue.order[queue.pos] : 0;
+    var idxs = queue.items.map(function(_,i){ return i; });
+    if (queue.shuffle){
+      for (var i = idxs.length - 1; i > 0; i--){
+        var j = Math.floor(Math.random() * (i + 1)); var tmp = idxs[i]; idxs[i] = idxs[j]; idxs[j] = tmp;
+      }
+      idxs = idxs.filter(function(x){ return x !== current; }); idxs.unshift(current);
+    }
+    queue.order = idxs; queue.pos = Math.max(0, idxs.indexOf(current));
+  }
+  function playPlaylist(p, startIdx){
+    if (!p.tracks.length) return;
+    queue.active = true; queue.playlistId = p.id; queue.name = p.name;
+    queue.items = p.tracks.slice();
+    queue.order = queue.items.map(function(_,i){ return i; }); queue.pos = startIdx || 0;
+    if (queue.shuffle) rebuildOrder();
+    playQueuePos(queue.pos);
+    renderPlaylists();
+  }
+  function playQueuePos(pos){
+    if (pos < 0 || pos >= queue.order.length) return;
+    queue.pos = pos;
+    var ref = queue.items[queue.order[pos]];
+    var t = TAPES[ref.tape] || {};
+    var bar = document.getElementById('playerBar');
+    if (bar) bar.classList.add('show');
+    document.body.classList.add('has-player');
+    document.getElementById('playerTitle').textContent = ref.title;
+    document.getElementById('playerArtist').textContent = (t.artist || '') + ' — ' + (t.title || '');
+    document.getElementById('playerStatus').textContent =
+      'Playlist “' + queue.name + '” — track ' + (pos+1) + ' of ' + queue.order.length;
+    document.getElementById('playerPrev').disabled = pos <= 0 && queue.repeat !== 'all';
+    document.getElementById('playerNext').disabled = pos >= queue.order.length - 1 && queue.repeat !== 'all';
+    if ('mediaSession' in navigator && window.MediaMetadata){
+      try { navigator.mediaSession.metadata = new MediaMetadata({
+        title: ref.title, artist: t.artist || '', album: t.title || 'Legendary Mixtapes',
+        artwork: [{ src: 'https://archive.org/services/img/' + encodeURIComponent(ref.id), sizes: '512x512' }]
+      }); } catch(e){}
+    }
+    resolveRef(ref).then(function(file){
+      if (!queue.active || queue.order[queue.pos] !== queue.order[pos]) return;
+      if (!file){ queueFail(ref); return; }
+      queue.fails = 0;
+      audio.src = file.src;
+      var pr = audio.play(); if (pr && pr.catch) pr.catch(function(){});
+      renderPlaylists();
+    }).catch(function(){ if (queue.active) queueFail(ref); });
+  }
+  function queueFail(ref){
+    queue.fails = (queue.fails || 0) + 1;
+    if (queue.fails >= 3){
+      queue.active = false;
+      document.getElementById('playerStatus').textContent =
+        'Couldn’t stream from the Internet Archive just now — check your connection and tap Play again.';
+      renderPlaylists(); return;
+    }
+    toast('Couldn’t stream “' + ref.title + '” — skipping');
+    queueNext(true);
+  }
+  function queueNext(auto){
+    if (!queue.active) return false;
+    if (auto && queue.repeat === 'one'){ audio.currentTime = 0; audio.play(); return true; }
+    if (queue.pos < queue.order.length - 1){ playQueuePos(queue.pos + 1); return true; }
+    if (queue.repeat === 'all' && queue.order.length){ playQueuePos(0); return true; }
+    if (auto){ queue.active = false; renderPlaylists(); }
+    return auto;
+  }
+  function queuePrev(){
+    if (!queue.active) return false;
+    if (queue.pos > 0){ playQueuePos(queue.pos - 1); return true; }
+    if (queue.repeat === 'all' && queue.order.length){ playQueuePos(queue.order.length - 1); return true; }
+    audio.currentTime = 0; return true;
+  }
+  /* Hooks called by the site player's own next/prev/ended/lock-screen handlers. */
+  window.__lmQueueActive = function(){ return queue.active; };
+  window.__lmQueueNext = function(){ return queueNext(false); };
+  window.__lmQueuePrev = function(){ return queuePrev(); };
+  window.__lmQueueEnded = function(){ return queueNext(true); };
+  window.__lmQueueStop = function(){ if (queue.active){ queue.active = false; renderPlaylists(); } };
+
+  /* ===== Accounts (Firebase, config-driven) ===== */
+  var fb = { user: null, auth: null, db: null, ready: null };
+  function loadFirebase(){
+    if (!accountsOn) return Promise.reject(new Error('Accounts coming soon'));
+    if (fb.ready) return fb.ready;
+    function script(src){ return new Promise(function(res, rej){
+      var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s); }); }
+    var base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    fb.ready = script(base + 'firebase-app-compat.js')
+      .then(function(){ return script(base + 'firebase-auth-compat.js'); })
+      .then(function(){ return script(base + 'firebase-firestore-compat.js'); })
+      .then(function(){
+        firebase.initializeApp(FIREBASE_CONFIG);
+        fb.auth = firebase.auth(); fb.db = firebase.firestore();
+        fb.auth.onAuthStateChanged(function(user){
+          var was = fb.user; fb.user = user;
+          if (user && !was) fbMergeOnSignIn();
+          renderPlaylists();
+        });
+      });
+    return fb.ready;
+  }
+  function fbDoc(){ return fb.db.collection('users').doc(fb.user.uid).collection('playlists'); }
+  function fbPush(){
+    if (!fb.user || !fb.db) return;
+    var batch = fb.db.batch();
+    store.playlists.forEach(function(p){
+      batch.set(fbDoc().doc(p.id), { name: p.name, created: p.created, tracks: p.tracks,
+                                     email: fb.user.email || null, updated: Date.now() });
+    });
+    batch.commit().catch(function(){});
+  }
+  /* On sign-in: merge local guest playlists with the account's, then back up. */
+  function fbMergeOnSignIn(){
+    fbDoc().get().then(function(snap){
+      var byId = {};
+      store.playlists.forEach(function(p){ byId[p.id] = p; });
+      snap.forEach(function(doc){
+        var d = doc.data();
+        if (!byId[doc.id]) store.playlists.push({ id: doc.id, name: d.name || 'Playlist',
+                                                  created: d.created || Date.now(), tracks: d.tracks || [] });
+        else { /* union of tracks, local order first */
+          var seen = {};
+          byId[doc.id].tracks.forEach(function(r){ seen[r.id + '|' + r.ti] = 1; });
+          (d.tracks || []).forEach(function(r){ if (!seen[r.id + '|' + r.ti]) byId[doc.id].tracks.push(r); });
+        }
+      });
+      saveLocal(); fbPush(); renderPlaylists();
+      toast('Signed in — playlists backed up and synced');
+    }).catch(function(){});
+  }
+  function wireAccountButtons(){
+    var si = document.getElementById('lmSignInBtn');
+    if (si && accountsOn) si.addEventListener('click', openAuthSheet);
+    var so = document.getElementById('lmSignOutBtn');
+    if (so) so.addEventListener('click', function(){
+      fb.auth.signOut().then(function(){ toast('Signed out — playlists stay on this device'); });
+    });
+    var del = document.getElementById('lmDeleteAcctBtn');
+    if (del) del.addEventListener('click', function(){
+      var ov = openSheet('<h3>Delete your account?</h3><p class="sub">Your account and its backed-up ' +
+        'playlists are deleted. Playlists saved on this device stay.</p>' +
+        '<div class="lm-pl-controls"><button type="button" class="lm-pl-btn danger" id="lmDelYes">Delete account</button>' +
+        '<button type="button" class="lm-pl-btn ghost" id="lmDelNo">Keep it</button></div><p class="lm-pl-err" id="lmDelErr"></p>');
+      ov.querySelector('#lmDelNo').addEventListener('click', closeSheet);
+      ov.querySelector('#lmDelYes').addEventListener('click', function(){
+        fbDoc().get().then(function(snap){
+          var batch = fb.db.batch(); snap.forEach(function(d){ batch.delete(d.ref); });
+          return batch.commit();
+        }).then(function(){ return fb.user.delete(); })
+          .then(function(){ closeSheet(); toast('Account deleted'); })
+          .catch(function(e){ ov.querySelector('#lmDelErr').textContent =
+            'Couldn’t delete just now — sign out, sign back in, and try again. (' + (e.code || e.message) + ')'; });
+      });
+    });
+  }
+  function openAuthSheet(){
+    var ov = openSheet('<div class="lm-pl-auth"><h3>Sign in</h3>' +
+      '<p class="sub">Optional. An account backs your playlists up and syncs them across devices. ' +
+      'Only your email and your playlist names and track references are stored — no audio.</p>' +
+      '<label for="lmEmail">Email</label><input class="lm-pl-input" id="lmEmail" type="email" autocomplete="email">' +
+      '<label for="lmPass">Password</label><input class="lm-pl-input" id="lmPass" type="password" autocomplete="current-password">' +
+      '<p class="lm-pl-err" id="lmAuthErr"></p><p class="lm-pl-ok" id="lmAuthOk"></p>' +
+      '<div class="row"><button type="button" class="lm-pl-btn" id="lmDoSignIn">Sign in</button>' +
+      '<button type="button" class="lm-pl-btn ghost" id="lmDoCreate">Create account</button>' +
+      '<button type="button" class="lm-pl-btn ghost" id="lmDoGoogle">Continue with Google</button>' +
+      '<button type="button" class="lm-pl-btn ghost" id="lmDoReset">Forgot password</button></div></div>');
+    var err = ov.querySelector('#lmAuthErr'), ok = ov.querySelector('#lmAuthOk');
+    function creds(){ return { email: ov.querySelector('#lmEmail').value.trim(),
+                               pass: ov.querySelector('#lmPass').value }; }
+    function fail(e){ err.textContent = e.message || String(e); }
+    loadFirebase().catch(fail);
+    ov.querySelector('#lmDoSignIn').addEventListener('click', function(){
+      var c = creds(); loadFirebase().then(function(){
+        return fb.auth.signInWithEmailAndPassword(c.email, c.pass);
+      }).then(closeSheet).catch(fail);
+    });
+    ov.querySelector('#lmDoCreate').addEventListener('click', function(){
+      var c = creds(); loadFirebase().then(function(){
+        return fb.auth.createUserWithEmailAndPassword(c.email, c.pass);
+      }).then(closeSheet).catch(fail);
+    });
+    ov.querySelector('#lmDoGoogle').addEventListener('click', function(){
+      loadFirebase().then(function(){
+        return fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+      }).then(closeSheet).catch(fail);
+    });
+    ov.querySelector('#lmDoReset').addEventListener('click', function(){
+      var c = creds(); if (!c.email){ err.textContent = 'Type your email first.'; return; }
+      loadFirebase().then(function(){ return fb.auth.sendPasswordResetEmail(c.email); })
+        .then(function(){ ok.textContent = 'Password reset email sent to ' + c.email; }).catch(fail);
+    });
+  }
+  if (accountsOn) loadFirebase().catch(function(){});
+
+  /* ===== Nav entry + view switching ===== */
+  function showPlaylistsView(keepDetail){
+    if (!keepDetail) openPlaylistId = null;
+    document.querySelectorAll('.page-view').forEach(function(v){ v.hidden = (v.id !== 'view-playlists'); });
+    var home = document.getElementById('view-home'); if (home) home.hidden = true;
+    document.title = 'My Playlists — Legendary Mixtapes';
+    try { history.replaceState(null, '', '#playlists'); } catch(e){}
+    renderPlaylists(); window.scrollTo(0, 0);
+  }
+  var catalogLink = document.querySelector('.nav-catalog');
+  if (catalogLink){
+    var navBtn = document.createElement('button');
+    navBtn.type = 'button'; navBtn.className = 'lm-nav-playlists'; navBtn.textContent = 'My Playlists';
+    navBtn.addEventListener('click', showPlaylistsView);
+    catalogLink.parentNode.insertBefore(navBtn, catalogLink.nextSibling);
+  }
+  var burgerPages = document.querySelector('.burger-pages');
+  if (burgerPages){
+    var a = document.createElement('a');
+    a.href = '#playlists'; a.textContent = 'My Playlists'; a.setAttribute('role', 'menuitem');
+    a.addEventListener('click', function(e){ e.preventDefault(); showPlaylistsView();
+      var panel = document.getElementById('burgerPanel'); if (panel) panel.hidden = true; });
+    burgerPages.insertBefore(a, burgerPages.children[1] || null);
+  }
+  /* Leaving for another page hides My Playlists again. */
+  document.querySelectorAll('[data-view-link]').forEach(function(link){
+    link.addEventListener('click', function(){
+      var v = document.getElementById('view-playlists'); if (v) v.hidden = true;
+    });
+  });
+
+  decorateCards(); renderPlaylists();
+  if (!importSharedFromHash() && location.hash === '#playlists') showPlaylistsView();
+  window.addEventListener('hashchange', function(){
+    if (location.hash === '#playlists'){ showPlaylistsView(); return; }
+    if (importSharedFromHash()) return;
+    /* Back/forward to the catalog or another page: My Playlists steps aside. */
+    var v = document.getElementById('view-playlists');
+    if (v && !v.hidden){
+      v.hidden = true;
+      if (location.hash === '#home' || location.hash === ''){
+        var home = document.getElementById('view-home'); if (home) home.hidden = false;
+        document.title = 'Legendary Mixtapes';
+      }
+    }
+  });
+
+  /* Exposed for the preview probe. */
+  window.__lmPlaylists = { store: store, createPlaylist: createPlaylist, addRefs: addRefs,
+    wholeTapeRefs: wholeTapeRefs, encodeShare: encodeShare, decodeShare: decodeShare,
+    queueBlockReason: queueBlockReason, playPlaylist: playPlaylist, queue: queue,
+    renderPlaylists: renderPlaylists, showPlaylistsView: showPlaylistsView,
+    accountsOn: accountsOn, openPicker: openPicker, openAuthSheet: openAuthSheet,
+    openDetail: function(id){ openPlaylistId = id; renderPlaylists(); } };
+})();
+</script>
+<!-- ===== /My Playlists + optional accounts ===== -->
+
+</body>
 </html>
