@@ -1,4 +1,4 @@
-// Mixtape Messiah catalog data — chunk 25 of 25 (tapes 9529-9667, catalog order). Loaded in order by index.html.
+// Legendary Mixtapes catalog data — chunk 25 of 25 (tapes 9529-9667, catalog order). Loaded in order by index.html.
 window.MM_TAPES.push(
 {"title":"Coke Boys 3","artist":"French Montana","year":2012,"genre":"Hip-Hop","shelf":"East Coast","era":"vet","eraLabel":"Established Vets","tracks":18,"size":"165.3 MB","color":"c-teal","desc":"French Montana and the Coke Boys — Coke Boys 3 (2012), 18 tracks from the Bronx rapper's Coke Boys run.","highlights":["18 tracks — 2012"],"url":"https://archive.org/details/French_Montana_and_Coke_Boys_-_Coke_Boys_3"},
 {"title":"Vampire Life 2: F.E.A.S.T. (The Last Supper)","artist":"Jim Jones","year":2012,"genre":"Hip-Hop","shelf":"East Coast","era":"vet","eraLabel":"Established Vets","tracks":18,"size":"162.4 MB","color":"c-slate","desc":"Jim Jones — Vampire Life 2: F.E.A.S.T. (The Last Supper) (2012), 18 tracks, the second chapter of the Vampire Life series.","highlights":["18 tracks — 2012"],"url":"https://archive.org/details/vampire-life-2-by-jim-jones"},
