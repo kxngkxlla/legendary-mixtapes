@@ -1082,26 +1082,30 @@
       .p-radio-btn[hidden]{ display:none; }
       /* Top nav layout (Build 124; two rows from Build 121):
          the two nav rows live in one stack (.nav-stack) whose
-         width is set by the wider of the two rows, and the
-         Radio button stretches to the full stack width — so
-         the top row spans exactly the Radio button's width.
-         Inside the top row the hamburger, Catalog and search
-         buttons spread with space-between: the hamburger's
-         left edge lines up with the Radio button's left edge
-         and the search button's right edge with its right
-         edge. The two side buttons are the same width, so
-         Catalog sits dead center between them, on the same
-         axis as the Radio button below. All buttons keep
-         their full size and easy phone tap targets. */
+         width is set by the wider of the two rows. The second
+         row (.nav-row-radio) holds the Legendary Radio button
+         with My Playlists beside it, and stretches to the full
+         stack width — so the top row spans exactly that row's
+         width. Inside the top row the hamburger, Catalog and
+         search buttons spread with space-between: the
+         hamburger's left edge lines up with the Radio button's
+         left edge and the search button's right edge with the
+         My Playlists button's right edge. The two side buttons
+         are the same width, so Catalog sits dead center between
+         them. All buttons keep easy phone tap targets; on narrow
+         phones the Radio/My Playlists pair shrinks its padding
+         and lettering instead of wrapping or pushing sideways. */
       .site-nav{ display:flex; flex-direction:column; flex-wrap:nowrap; align-items:center; justify-content:flex-start; gap:10px; }
       .nav-stack{ display:flex; flex-direction:column; gap:10px; width:fit-content; max-width:100%; }
       .nav-row-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; width:100%; }
       .nav-row-top .nav-catalog{ margin-left:0; }
       .nav-row-top .nav-search-btn{ position:static; margin-left:0; }
-      .nav-stack > .radio-btn-nav{ width:100%; align-self:stretch; }
+      .nav-row-radio{ display:flex; align-items:stretch; gap:10px; width:100%; }
+      .nav-row-radio > .radio-btn-nav{ flex:1 1 auto; min-width:0; white-space:normal; text-align:center; }
       @media (max-width:560px){
         .nav-row-top{ gap:8px; }
         .nav-stack{ gap:8px; }
+        .nav-row-radio{ gap:8px; }
       }
       /* Radio queue (Build 117; compact in Build 118; 10-up in
          Build 119): the queue lists Legendary Radio's
@@ -1648,7 +1652,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.5" y1="15.5" x2="21" y2="21"></line></svg>
         </button>
         </div>
+        <div class="nav-row-radio">
         <button type="button" class="radio-btn-nav" id="radioBtn" aria-pressed="false" aria-label="Legendary Radio — play random songs from random tapes">📻 Legendary Radio</button>
+        </div>
         </div>
       </nav>
 
@@ -1659,7 +1665,7 @@
           <div class="hero-stats">
             <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,862</strong><span class="hero-stat-label">tapes in the crates</span></span><span class="hero-stat"><strong id="heroTrackCount">184,439</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
             <span><a href="#support">Support the digging — tip jar &amp; indie spotlight ↓</a></span>
-            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 184 · 9,862 tapes</button></span>
+            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 185 · 9,862 tapes</button></span>
           </div>
           <p class="hero-count-note">The track total adds up the listed track count on every tape — including search-only cards where a count is listed. Tapes with no listed count add 0.</p>
         </div>
@@ -2320,7 +2326,7 @@
 
       <footer>
         <p class="foot-nav"><a href="#home" data-view-link="home">Catalog</a> · <a href="#about" data-view-link="about">About</a> · <a href="#journal" data-view-link="journal">Legendary Speaks</a> · <a href="#privacy" data-view-link="privacy">Privacy Policy</a> · <a href="#dmca" data-view-link="dmca">Copyright &amp; Takedown</a> · <a href="#contact" data-view-link="contact">Contact</a> · <a href="#submit" data-view-link="submit">Submit Your Tape</a> · © 2026 Legendary Mixtapes</p>
-        <p>Current library: <strong><span id="footerTapeCount">9,862</span> tapes · <span id="footerTrackCount">184,439</span> tracks</strong> · Build 184 · Updated December 29, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,862, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
+        <p>Current library: <strong><span id="footerTapeCount">9,862</span> tapes · <span id="footerTrackCount">184,439</span> tracks</strong> · Build 185 · Updated December 29, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,862, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
         <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
           <span class="ad-label">Advertisement</span>
           <p>Ad slot — footer. Google AdSense code goes here; no ads are loaded yet.</p>
@@ -6314,10 +6320,19 @@
   .lm-pl-auth .row{ display:flex; flex-wrap:wrap; gap:9px; margin-top:16px; }
   .lm-pl-err{ color:#e88; font-size:.9rem; margin-top:10px; }
   .lm-pl-ok{ color:#9d9; font-size:.9rem; margin-top:10px; }
-  .lm-nav-playlists{ font:inherit; font-size:1.08rem; font-weight:700; color:var(--ink); border:1.5px solid var(--gold);
-    background:rgba(233,188,79,.10); border-radius:999px; padding:14px 22px; min-height:56px; cursor:pointer;
-    display:inline-flex; align-items:center; white-space:nowrap; }
-  .lm-nav-playlists:hover{ background:rgba(233,188,79,.22); }
+  /* Build 185: My Playlists wears the exact Legendary Radio
+     pill — site graffiti face, gold bubble letters with the
+     black outline and red drop shadow on the dark surface,
+     gold-dim border and glow — so the pair beside each other
+     read as one matching set. Hover, press and focus mirror
+     .radio-btn-nav, and the narrow-phone sizes step down at
+     the same breakpoints as the Radio button. */
+  .lm-nav-playlists{ font-family:var(--font-graffiti); font-weight:400; letter-spacing:.03em; font-size:1.24rem; line-height:1.3; color:var(--gold); -webkit-text-stroke:.6px #050200; text-shadow:1px 0 0 #050200, -1px 0 0 #050200, 0 1px 0 #050200, 0 -1px 0 #050200, 2px 2px 0 #9c1218; background:var(--surface); border:1.5px solid var(--gold-dim); border-radius:999px; padding:12px 26px 10px; min-height:56px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 0 14px rgba(233,188,79,.3); white-space:nowrap; flex:0 1 auto; min-width:0; box-sizing:border-box; }
+  .lm-nav-playlists:hover{ border-color:var(--gold); filter:brightness(1.12); }
+  .lm-nav-playlists:active{ transform:translateY(1px); background:linear-gradient(180deg,#f6d47c,var(--gold)); color:#241a02; -webkit-text-stroke-width:0px; text-shadow:none; border-color:#8a6508; }
+  .lm-nav-playlists:focus-visible{ outline:3px solid var(--gold-hi); outline-offset:2px; }
+  @media (max-width:560px){ .lm-nav-playlists{ padding:12px 16px 10px; } }
+  @media (max-width:400px){ .lm-nav-playlists{ font-size:1.04rem; padding:10px 14px 8px; white-space:normal; text-align:center; } }
 </style>
 
 
@@ -6953,12 +6968,12 @@
     try { history.replaceState(null, '', '#playlists'); } catch(e){}
     renderPlaylists(); window.scrollTo(0, 0);
   }
-  var catalogLink = document.querySelector('.nav-catalog');
-  if (catalogLink){
+  var radioNavBtn = document.getElementById('radioBtn');
+  if (radioNavBtn){
     var navBtn = document.createElement('button');
     navBtn.type = 'button'; navBtn.className = 'lm-nav-playlists'; navBtn.textContent = 'My Playlists';
     navBtn.addEventListener('click', showPlaylistsView);
-    catalogLink.parentNode.insertBefore(navBtn, catalogLink.nextSibling);
+    radioNavBtn.parentNode.insertBefore(navBtn, radioNavBtn.nextSibling);
   }
   var burgerPages = document.querySelector('.burger-pages');
   if (burgerPages){
