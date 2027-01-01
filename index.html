@@ -9,11 +9,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-version" content="174" />
-    <meta name="catalog-tapes" content="9808" />
+    <meta name="build-version" content="188" />
+    <meta name="catalog-tapes" content="9711" />
     <script>
       (function () {
-        var BUILD = '174';
+        var BUILD = '188';
         function canonicalUrl() {
           return window.location.pathname + '?v=' + BUILD + window.location.hash;
         }
@@ -31,24 +31,25 @@
             }
           } catch (e) {}
         }
-        window.mmFreshCopy = function () {
+        window.lmFreshCopy = function () {
           bustCaches();
-          try { window.localStorage.setItem('mm-build', BUILD); } catch (e) {}
+          try { window.localStorage.setItem('lm-build', BUILD); } catch (e) {}
+          try { window.sessionStorage.removeItem('lm-fresh-188'); } catch (e) {}
           try { window.sessionStorage.removeItem('mm-fresh-126'); } catch (e) {}
           window.location.replace(canonicalUrl());
         };
         try {
           bustCaches();
           var seen = null;
-          try { seen = window.localStorage.getItem('mm-build'); } catch (e) {}
-          try { window.localStorage.setItem('mm-build', BUILD); } catch (e) {}
-          var hasVersionParam = /[?&]v=157(?:&|#|$)/.test(window.location.search);
+          try { seen = window.localStorage.getItem('lm-build') || window.localStorage.getItem('mm-build'); } catch (e) {}
+          try { window.localStorage.setItem('lm-build', BUILD); } catch (e) {}
+          var hasVersionParam = new RegExp('[?&]v=' + BUILD + '(?:&|#|$)').test(window.location.search);
           var stale = (seen && seen !== BUILD) || !hasVersionParam;
           if (stale) {
             var guard = null;
-            try { guard = window.sessionStorage.getItem('mm-fresh-126'); } catch (e) {}
+            try { guard = window.sessionStorage.getItem('lm-fresh-188') || window.sessionStorage.getItem('mm-fresh-126'); } catch (e) {}
             if (!guard) {
-              try { window.sessionStorage.setItem('mm-fresh-126', '1'); } catch (e) {}
+              try { window.sessionStorage.setItem('lm-fresh-188', '1'); } catch (e) {}
               window.setTimeout(function () { window.location.replace(canonicalUrl()); }, 60);
             }
           }
@@ -66,17 +67,17 @@
     <meta name="apple-mobile-web-app-title" content="Legendary Mixtapes" />
     <link rel="apple-touch-icon" href="app-icon-192.png" />
     <link rel="icon" href="data:," />
-    <meta name="description" content="Legendary Mixtapes is a free mixtape library: 9,980 hip-hop, R&B, reggae, dancehall, house, go-go and bounce mixtapes and 185,671 tracks from the 1980s to today — East Coast, Dirty South, Midwest and West Coast — streaming and downloading free via the Internet Archive. No paywall, no sign-up." />
+    <meta name="description" content="Legendary Mixtapes is a free mixtape library: 9,711 hip-hop, R&B, reggae, dancehall, house, go-go and bounce mixtapes and 182,719 tracks from the 1980s to today — East Coast, Dirty South, Midwest and West Coast — streaming and downloading free via the Internet Archive. No paywall, no sign-up." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Legendary Mixtapes" />
     <meta property="og:title" content="Legendary Mixtapes" />
-    <meta property="og:description" content="Legendary Mixtapes is a free mixtape library: 9,980 hip-hop, R&B, reggae, dancehall, house, go-go and bounce mixtapes and 185,671 tracks from the 1980s to today — East Coast, Dirty South, Midwest and West Coast — streaming and downloading free via the Internet Archive. No paywall, no sign-up." />
+    <meta property="og:description" content="Legendary Mixtapes is a free mixtape library: 9,711 hip-hop, R&B, reggae, dancehall, house, go-go and bounce mixtapes and 182,719 tracks from the 1980s to today — East Coast, Dirty South, Midwest and West Coast — streaming and downloading free via the Internet Archive. No paywall, no sign-up." />
     <meta property="og:url" content="https://legendarymixtapes.com/" />
     <link rel="canonical" href="https://legendarymixtapes.com/" />
     <meta property="og:image" content="https://legendarymixtapes.com/legendary-mixtapes-logo.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Legendary Mixtapes" />
-    <meta name="twitter:description" content="Legendary Mixtapes is a free mixtape library: 9,980 hip-hop, R&B, reggae, dancehall, house, go-go and bounce mixtapes and 185,671 tracks from the 1980s to today — East Coast, Dirty South, Midwest and West Coast — streaming and downloading free via the Internet Archive. No paywall, no sign-up." />
+    <meta name="twitter:description" content="Legendary Mixtapes is a free mixtape library: 9,711 hip-hop, R&B, reggae, dancehall, house, go-go and bounce mixtapes and 182,719 tracks from the 1980s to today — East Coast, Dirty South, Midwest and West Coast — streaming and downloading free via the Internet Archive. No paywall, no sign-up." />
     <meta name="twitter:image" content="https://legendarymixtapes.com/legendary-mixtapes-logo.webp" />
     <title>Legendary Mixtapes</title>
     <style>
@@ -1665,9 +1666,9 @@
         <div>
           <h1>Legendary <em>Mixtapes</em></h1>
           <div class="hero-stats">
-            <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,980</strong><span class="hero-stat-label">tapes in the crates</span></span><span class="hero-stat"><strong id="heroTrackCount">185,671</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
+            <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,711</strong><span class="hero-stat-label">tapes in the crates</span></span><span class="hero-stat"><strong id="heroTrackCount">182,719</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
             <span><a href="#support">Support the digging — tip jar &amp; indie spotlight ↓</a></span>
-            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 187 · 9,980 tapes</button></span>
+            <span><button type="button" class="fresh-copy-btn" onclick="window.lmFreshCopy && window.lmFreshCopy()">⟳ Get the latest copy — Build 188 · 9,711 tapes</button></span>
           </div>
         </div>
         <div class="hero-art">
@@ -1679,7 +1680,7 @@
         <div class="feat-head spotc-head">
           <div>
             <h2><span class="feat-star" aria-hidden="true">★</span> Featured tapes</h2>
-            <p>The newest mainstream releases in the crates — 2026 drops, front and center. Tap a cover to open the tape.</p>
+            <p>The newest mainstream releases in the crates — a different one up front every visit. Tap a cover to open the tape.</p>
           </div>
         </div>
         <div class="flip-stage">
@@ -1695,7 +1696,7 @@
       </section>
 
       <section class="home-intro" aria-label="About this library">
-        <p>Legendary Mixtapes is a free mixtape library — <strong>9,980 tapes and 185,671 tracks</strong> stacked in crates by region and scene: East Coast, Dirty South, Midwest and West Coast hip-hop, plus R&amp;B, reggae &amp; dancehall, house, go-go and bounce, live recordings, freestyles and DJ sets, running from 1980s DJ tapes to this year's drops. Every tape streams and downloads free through the Internet Archive — no paywall, no sign-up. Dig by crate, search any artist, tape or song title, or press play on Legendary Radio and let it shuffle.</p>
+        <p>Legendary Mixtapes is a free mixtape library — <strong>9,711 tapes and 182,719 tracks</strong> stacked in crates by region and scene: East Coast, Dirty South, Midwest and West Coast hip-hop, plus R&amp;B, reggae &amp; dancehall, house, go-go and bounce, live recordings, freestyles and DJ sets, running from 1980s DJ tapes to this year's drops. Every tape streams and downloads free through the Internet Archive — no paywall, no sign-up. Dig by crate, search any artist, tape or song title, or press play on Legendary Radio and let it shuffle.</p>
       </section>
 
       <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
@@ -1717,9 +1718,8 @@
         </form>
         <p class="filter-label" id="availabilityLabel">Availability</p>
         <div class="availability-row">
-          <button type="button" class="chip chip-availability" id="hideSearchOnlyBtn" aria-pressed="false" aria-describedby="hideSearchOnlyNote">Hide search-only</button>
-          <button type="button" class="chip chip-availability" id="streamOnlyBtn" aria-pressed="false" aria-describedby="hideSearchOnlyNote">Stream only</button>
-          <span class="availability-note" id="hideSearchOnlyNote">Search-only tapes have no stream or download file yet — hide them, or use Stream only for Audiomack, SoundCloud, Bandcamp, Mixcloud, YouTube and TopMixtapes stream cards.</span>
+          <button type="button" class="chip chip-availability" id="streamOnlyBtn" aria-pressed="false" aria-describedby="availabilityNote">Stream only</button>
+          <span class="availability-note" id="availabilityNote">Every tape in the crates plays or downloads. Stream only pulls the Audiomack, SoundCloud, Bandcamp, Mixcloud, YouTube and TopMixtapes stream cards.</span>
         </div>
         <p class="countline" id="countline" aria-live="polite"></p>
       </div>
@@ -1776,7 +1776,7 @@
           <div class="spotc-head">
             <h2>Artist spotlights</h2>
           </div>
-          <p class="sub">The top artists in the crates, one tape each, with one short line on every pick. Tap a cover to open the tape.</p>
+          <p class="sub">A new face up front every few days — top artists in the crates, one tape each. Tap a cover to open the tape.</p>
           <div class="flip-stage">
             <button type="button" class="feat-arrow" id="artistPrev" aria-label="Previous artist spotlight">‹</button>
             <div class="flip-scene" id="artistScene">
@@ -1824,7 +1824,7 @@
           <p class="home-sec-sub">Latest hip-hop news and blog</p>
           <div class="journal-cards">
             <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="post-tag tag-feature">Feature</span><span class="journal-card-title">Kush &amp; Orange Juice: The Free Tape That Trended Worldwide</span><span class="post-date">December 31, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>On April 14, 2010, Wiz Khalifa gave away his eighth mixtape free — and it hit No. 1 trending on Twitter and Google the same day. Twenty tracks later, Pittsburgh had a lifestyle the whole world wanted in on.</p><a href="#journal" data-view-link="journal">Read it in Legendary Speaks →</a></div></article>
-            <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="post-tag tag-news">News</span><span class="journal-card-title">Weekend Recap: Tragedy in Yaoundé, Doja Opens the Vault, Frank Ocean Breaks the Silence</span><span class="post-date">December 28, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>A crowd crush in Yaoundé leaves at least 21 dead, Doja Cat turns her leaks into a 20-track tape, Frank Ocean breaks five years of silence, and Drake retakes No. 1 while Don Toliver fills the top 10.</p><a href="#journal" data-view-link="journal">Read it in Legendary Speaks →</a></div></article>
+            <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="post-tag tag-news">News</span><span class="journal-card-title">Week Wrap-Up: Hov Crashes Jeezy's Vegas Run, DOOM Charts 22 Years Late, and 2027 Opens With a Rap Up</span><span class="post-date">January 1, 2027</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>Hov surprises Jeezy in Vegas, Madvillain's "ALL CAPS" charts 22 years late, Kool G Rap announces Crook Audiobook, and Uncle Murda opens 2027 with "Rap Up 2026."</p><a href="#journal" data-view-link="journal">Read it in Legendary Speaks →</a></div></article>
             <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="post-tag tag-feature">Feature</span><span class="journal-card-title">So Far Gone: The Free Tape That Started a Bidding War</span><span class="post-date">December 28, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>In February 2009 an unsigned Drake gave away his third mixtape free on his OVO blog — and started a bidding war. Seventeen tracks later, the sing-rap era had its blueprint.</p><a href="#journal" data-view-link="journal">Read it in Legendary Speaks →</a></div></article>
           </div>
         </section>
@@ -1844,7 +1844,7 @@
       </nav>
       <div class="empty" id="empty">
         <h2>Nothing in that crate</h2>
-        <p>No tapes match that combination. Try a different region, clear the Vet / New filter, turn off Hide search-only or Stream only, or try another artist, city, or song title.</p>
+        <p>No tapes match that combination. Try a different region, clear the Vet / New filter, turn off Stream only, or try another artist, city, or song title.</p>
       </div>
 
       <section class="shelves shelf-directory" id="shelfDirectory" aria-label="Diggin' N Da Crates">
@@ -1879,7 +1879,7 @@
           <div class="step">
             <div class="n">3</div>
             <h3>Or hit download</h3>
-            <p>Each download button takes you to that tape's page on the Internet Archive. There, use Download Options to take the full tape as MP3 or OGG, or grab single tracks. Free, no sign-up. Tapes that live as a ZIP inside a collection, and search-only cards, stream on the Archive page itself — their buttons say so. A few tapes download from the artist's own Bandcamp page instead, where the artist turned the free download on themselves — those buttons say “Download on Bandcamp” so you know exactly where you're headed. Others download as a free ZIP from Certified Mixtapes — those buttons say “Download on Certified Mixtapes.”</p>
+            <p>Each download button takes you to that tape's page on the Internet Archive. There, use Download Options to take the full tape as MP3 or OGG, or grab single tracks. Free, no sign-up. Tapes that live as a ZIP inside a collection stream on the Archive page itself — their buttons say so. A few tapes download from the artist's own Bandcamp page instead, where the artist turned the free download on themselves — those buttons say “Download on Bandcamp” so you know exactly where you're headed. Others download as a free ZIP from Certified Mixtapes — those buttons say “Download on Certified Mixtapes.”</p>
             <p>Plenty of tapes come down as one <strong>ZIP file</strong> — the whole tape packed into a single file that ends in .zip. Tap the button that says <strong>“Download ZIP”</strong> (or the tape's download button on Certified Mixtapes) and the ZIP saves to your device, usually in your <strong>Downloads</strong> folder. Wait for it to finish — a full tape runs roughly 50–150 MB — then open it the way Step 4 shows.</p>
           </div>
           <div class="step">
@@ -1963,15 +1963,15 @@
 
       <section class="page-view" id="view-about" hidden aria-label="About Legendary Mixtapes">
         <h2 class="graffiti-title">About Legendary Mixtapes</h2>
-        <p>Legendary Mixtapes is a free mixtape library — one searchable home for <strong><span id="aboutTapeCount">9,980</span> mixtapes and <span id="aboutTrackCount">185,671</span> tracks</strong>, built and curated by one person who grew up on this music and got tired of watching it disappear. Tapes vanish when hosting sites shut down, links rot, and whole regional scenes survive only because somebody kept a copy. This site exists to put as much of that history as possible back in one place where anyone can find it, stream it, and download it — free, with no sign-up and no paywall.</p>
+        <p>Legendary Mixtapes is a free mixtape library — one searchable home for <strong><span id="aboutTapeCount">9,711</span> mixtapes and <span id="aboutTrackCount">182,719</span> tracks</strong>, built and curated by one person who grew up on this music and got tired of watching it disappear. Tapes vanish when hosting sites shut down, links rot, and whole regional scenes survive only because somebody kept a copy. This site exists to put as much of that history as possible back in one place where anyone can find it, stream it, and download it — free, with no sign-up and no paywall.</p>
         <h3>How it works</h3>
         <p>Legendary Mixtapes does not host any music itself. Every tape in the catalog lives on the <a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a>, the nonprofit digital library at archive.org, and this page is a wall of crates that links to each tape's Archive home. When you tap Play, the audio streams straight from the Archive into the player bar at the bottom of this page. When you tap Download, you go to that tape's Archive page (or download its ZIP directly) and take the files from there — the same free files the Archive offers everyone.</p>
         <p>Every tape is checked against the Archive's own file lists before it goes in a crate, so a card here means a real file was verified behind it — or the card says plainly that there isn't one yet. New tapes are added in regular sweeps of the Archive's collections, cross-checked against the classic mixtape platforms — LiveMixtapes, DatPiff, Spinrilla, MyMixtapez and Audiomack — so the catalog keeps growing toward the full history of the format.</p>
-        <h3>The three kinds of cards</h3>
+        <h3>The kinds of cards</h3>
         <ul>
           <li><strong>Full Archive tapes</strong> stream right here in the player bar and download from their Archive page.</li>
           <li><strong>ZIP tapes</strong> live as a ZIP file inside one of the Archive's big mixtape collections. They download straight through this site; to stream them, their button takes you to the collection's page on the Archive.</li>
-          <li><strong>Search-only tapes</strong> are real, important tapes that the Archive doesn't carry as a file yet. Their detail view searches the Archive instead of downloading, and its <strong>Listen elsewhere</strong> links search for that same tape on Spotify, Apple Music, Audiomack, SoundCloud and YouTube, so you can still hear it on those services. A search-only tape stops being search-only when the artist themselves offers a free download of it on Bandcamp, SoundCloud, Audiomack, DatPiff or LiveMixtapes, or when Certified Mixtapes offers it as a free ZIP download — then its button reads “Download on …” and goes to that download page. The <strong>Hide search-only</strong> toggle under the search bar hides these cards when you only want tapes you can play or download immediately.</li>
+          <li><strong>Stream and download cards</strong> live on the artist’s own page — Audiomack, SoundCloud, Bandcamp, Mixcloud, YouTube or TopMixtapes streams, and free downloads the artist turned on themselves, like a name-your-price Bandcamp or a Certified Mixtapes ZIP. Their buttons say where they’re headed, and <strong>Listen elsewhere</strong> links search for that same tape on Spotify, Apple Music, Audiomack, SoundCloud and YouTube.</li>
         </ul>
         <h3>What's in the crates</h3>
         <p>Eight crates organize the library: <strong>East Coast</strong>, <strong>Dirty South</strong>, <strong>Midwest</strong> and <strong>West Coast</strong> hip-hop; an <strong>R&amp;B</strong> crate of slow jams and singer-led tapes; <strong>Party / Dance</strong>, where Chicago house, D.C. go-go and New Orleans bounce share one floor; <strong>Reggae / Dancehall</strong>, Jamaica's sound-system and dancehall circuit — DJ Rondon's Dancehall Reggae volumes, DJ Scope's Reggae Picks and DJ Triple Exe's Pure Winery series, with reggaeton and soca riding along; and <strong>Live</strong>, full concert recordings — Public Enemy in 1987, Wu-Tang Clan at Randall's Island, Outkast, D'Angelo, Snoop Dogg at Bonnaroo and Motown live albums from the Temptations and the Four Tops. Coverage runs from 1980s DJ tapes to current releases, with established veterans stacked next to new and upcoming artists — filter by era with the Vet / New chips. Landmark studio albums sit alongside the mixtapes they influenced, each one labeled and verified the same way. The <a href="#home" data-view-link="home" data-goto="stories">Inside the crates</a> stories on the catalog page tell each scene's story in short.</p>
@@ -1985,7 +1985,7 @@
         <ul>
           <li><strong>The files are big.</strong> One tape runs roughly 50–150 MB as a ZIP of MP3s. Saving even a crate of favourites could eat gigabytes of phone storage, so offline needs a proper “saved tapes” library — save a tape, see how much space it's using, delete it when you're done — not just a switch.</li>
           <li><strong>The browser guards that storage.</strong> A web page doesn't get a permanent locker on your phone. Browsers cap how much a site can store and can clear it out when storage runs low or the site isn't visited for a while — so a saved tape could quietly vanish, and the site would have to detect that and say so honestly instead of promising music that isn't there.</li>
-          <li><strong>It needs machinery this page doesn't have.</strong> Real offline takes a background worker that downloads each track, stores it, checks it arrived whole, and serves it back to the player with no network — plus keeping that in step with a catalog of 9,980 tapes that changes with every sweep. Lock-screen controls, by comparison, are one standard phone feature switched on for the player that already exists.</li>
+          <li><strong>It needs machinery this page doesn't have.</strong> Real offline takes a background worker that downloads each track, stores it, checks it arrived whole, and serves it back to the player with no network — plus keeping that in step with a catalog of 9,711 tapes that changes with every sweep. Lock-screen controls, by comparison, are one standard phone feature switched on for the player that already exists.</li>
           <li><strong>The music isn't this site's to copy around.</strong> Every tape lives on the Archive and streams from there. Downloading copies into the site's own storage to re-serve offline is a different thing from linking to the Archive — the way the Download button already works — and it isn't a step to take quietly.</li>
         </ul>
         <p>So for now there is no offline mode — but you are not stuck. The <strong>Download</strong> button on any tape grabs its ZIP from the Archive or its download page; once it's on your phone it plays in whatever music app you already use, with no internet at all. That is real offline listening today, through your own player. A built-in “save for offline” crate stays on the list for later — it is a project of its own, not a toggle.</p>
@@ -2004,7 +2004,7 @@
         <h3>The short version</h3>
         <p>Listening on Legendary Mixtapes needs no account and no sign-up, and the site does not track you across the web. Playlists work as a guest, saved only on your device. If you choose the optional account, your email and your playlists are stored with Firebase (Google) so they sync across devices — see <strong>Playlists and optional accounts</strong> below. The other exception is advertising: this site is set up to serve ads through Google AdSense, and Google and its partners may use cookies to serve and personalize those ads, as explained in the <strong>Cookies</strong> and <strong>Advertising</strong> sections below.</p>
         <h3>What happens when you use the site</h3>
-        <p>Searching, filtering and sorting happen entirely in your browser, on this page — what you type into the search bar is never sent to or stored by Legendary Mixtapes. Your filter choices (region, era, the Hide search-only and Stream only toggles) live only in the page while it's open and are gone when you close it.</p>
+        <p>Searching, filtering and sorting happen entirely in your browser, on this page — what you type into the search bar is never sent to or stored by Legendary Mixtapes. Your filter choices (region, era, the Stream only toggle) live only in the page while it's open and are gone when you close it.</p>
         <h3>Cookies</h3>
         <p>Legendary Mixtapes sets no cookies of its own and runs no analytics or tracking scripts. The page does keep a few things in your browser's local storage: a small note recording which build of the site you last loaded, so returning visitors are handed the newest copy of the page instead of a stale one, and — if you make them — your guest playlists, which stay on your device unless you sign in. If you do sign in, Firebase keeps you signed in on that device. None of this is used for advertising.</p>
         <p>Third parties are different. When ads are served on this site, Google and other third-party ad vendors may place and read cookies in your browser, or use web beacons and similar technology, to serve and measure ads — including ads personalized to your interests, as described in the Advertising section below. The Internet Archive and any other site you visit from a link here may also set their own cookies under their own policies.</p>
@@ -2068,7 +2068,22 @@
           <button type="button" class="chip" data-jfilter="headlines" aria-pressed="false">Headlines</button>
         </div>
         <div id="journalPosts">
-        <article class="journal-post" data-kind="feature" data-cat="">
+        <article class="journal-post" data-kind="news" data-cat="headlines newdrops">
+          <button type="button" class="post-toggle" aria-expanded="false"><span><span class="post-tag tag-news">News</span><span class="post-title">Week Wrap-Up: Hov Crashes Jeezy's Vegas Run, DOOM Charts 22 Years Late, and 2027 Opens With a Rap Up</span><span class="post-date">January 1, 2027</span></span><span class="fold-chev" aria-hidden="true">▾</span></button>
+          <div class="post-body" hidden>
+          <p><strong>Lead —</strong> The last week of 2026 did not coast into the holidays. A Vegas residency got a surprise guest nobody had on the flyer, a 2004 underground record finally charted, a Queens legend announced a new chapter, and the courts stayed busy right up to New Year's Eve. Then 2027 opened the way it always does: with Uncle Murda reading the whole year back. Here is Monday through Friday, as it actually happened.</p>
+          <p><strong>Hov returns the favor —</strong> Back in July, Jeezy joined JAY-Z onstage for the third and final night of Hov's Yankee Stadium run, and on Wednesday, December 30, JAY-Z returned the favor in Las Vegas. He walked out during Jeezy's "Legend of the Snowman" residency for a surprise performance of "Go Crazy (Remix)," one night before the residency was slated to wrap on December 31. The residency had already welcomed Ludacris, Ne-Yo and Boosie Badazz, but bringing out Jigga is a different weight class. Jeezy closes the year fresh off Abominable, his joint project with Metro Boomin, while JAY-Z has the Super Bowl LXI halftime show ahead of him. Two men who came up in the mixtape era, still trading favors on the biggest stages in the country. If you want the foundation under all of it, Young Jeezy's Trap or Die from 2005 — 27 tracks, hosted by DJ Drama — is sitting in the Dirty South crate.</p>
+          <p><strong>"ALL CAPS" finally charts —</strong> Twenty-two years after it dropped, Madvillain's "ALL CAPS" has landed on Billboard's Hot R&amp;B/Hip-Hop Songs chart for the first time, debuting at No. 18 on the list dated January 2, 2027. It is the first entry on that ranking for the duo, and for MF DOOM and Madlib individually — together or apart, neither man had ever been on it. The push came from Avengers: Doomsday: Marvel used the track in a December teaser and again in the film's end credits, and listeners did the rest. Luminate counted 3.4 million official U.S. streams in the December 18–24 tracking week, up 28 percent from the week before and the biggest week the song has ever had, with just 1,000 downloads and barely any radio. It also opened at No. 12 on Hot Rap Songs. DOOM spent his career behind a metal mask, and a Marvel villain carried his voice onto the charts five years after his death. The underground always knew. Now the chart does too.</p>
+          <p><strong>Kool G Rap opens a new chapter —</strong> On Wednesday, December 30, Kool G Rap's team told AllHipHop the Queens legend has a new project on the way called Crook Audiobook, led by a single titled "Let 'Em Have It" featuring Nine — that unmistakable gravelly voice from "Whutcha Want?" back in the 1990s. His representatives describe the album as a Roc Nation project, and that is exactly as far as the confirmed detail goes: no signing and no specific business arrangement has been confirmed, and there is no release date yet for the single or the album. The team also invited AllHipHop to an exclusive listening session, with the date still to be finalized. This follows producer Domingo revealing back in February that G Rap was working on new music. A godfather of intricate rhyme schemes and cinematic crime stories, still writing chapters. While we wait on a date, J-Love &amp; Kool G Rap's The Originator from 2008 is in the East Coast crate.</p>
+          <p><strong>A record that refuses to stream —</strong> On Tuesday, December 29, R.A.P. Ferreira — the underground veteran many first heard as Milo — dropped a new album called Playboy In Braille on Bandcamp, and put the terms right in the listing: it is a Bandcamp-exclusive project that will never be on streaming, with a recommendation to purchase while you can. The title reaches back to real history. For decades the Library of Congress published Playboy in Braille for blind readers; when Congress voted to defund it in the mid-1980s, a federal judge ruled the cut violated the First Amendment, and the Braille edition was restored until the magazine suspended print in 2020. Ferreira flips that story into a record about access that you cannot stream, only buy and keep. In a week when everybody else was chasing playlist placement, that is a statement all by itself.</p>
+          <p><strong>The courts don't take holidays —</strong> Three cases moved this week. On Wednesday, December 30, Lil Durk's legal team delivered his bond proposal and four exhibits to the court, with his asset disclosures and home-confinement logistics sealed and hand-delivered to the judge. That filing answers Judge Michael W. Fitzgerald's December 1 ruling, which said Durk could be granted house arrest under rigorous conditions if his team assumes financial accountability for any violation — including binding commitments from Sony and a full accounting of his income and net worth. Until the judge reviews the package, Durk remains in federal custody. He was found not guilty of murder-for-hire in September, and his second trial, on VICAR charges tied to Only The Family, is scheduled to begin August 30, 2027. Signed To The Streets 2, his 18-track 2014 tape, is in the Midwest crate while the lawyers work.</p>
+          <p>Also on the docket: GloRilla has been indicted on a felony marijuana possession charge. Court documents reported Thursday, December 31 show a Forsyth County grand jury indicted her on December 14 on one count of possession of marijuana exceeding one ounce, stemming from her July 2025 arrest at her Georgia home. A separate felony charge tied to alleged THC wax was dismissed. She is due back in court for an arraignment on February 3. Her 15-track Glorious from 2024 is in the Dirty South crate.</p>
+          <p>And in the federal case involving Gucci Mane, Big30 lost his bid for looser conditions. Prosecutors filed a 27-page response on Monday, December 28 opposing his request to move from home detention to a curfew, alleging several supervision violations, and a judge denied the request on Tuesday, December 29. Big30, Pooh Shiesty and their seven co-defendants have pleaded not guilty, and the trial is set for September 13, 2027. Allegations are allegations until a jury says otherwise — that part does not change with the calendar.</p>
+          <p><strong>2027 opens with a Rap Up —</strong> New Year's Day brought the tradition. On Friday, January 1, Uncle Murda released "Rap Up 2026," one continuous track running 20 minutes and 47 seconds, produced by Great John and released through ATM WorldWide Inc and EMPIRE — the annual year-in-review he has delivered since 2014, with Murda as the only voice on it. A whole year of feuds, court cases and scandals, itemized on one beat. Search Uncle Murda in the catalog and you will find the run that built the name, including Murda She Wrote. Nashville checked in the same morning: Starlito released JUPITER'S GRAVITY on January 1, a 12-track album through Grind Hard, licensed to Connect Music. His 16-track Theories from 2016 is in the Dirty South crate if you want to hear where the pen was a decade ago.</p>
+          <p>That is the week: Hov in Vegas, DOOM on the charts, G Rap with a new chapter coming, a record that will never stream, three courtrooms still working, and a Rap Up to close the book on 2026. Legendary Mixtapes will be here for all of it in 2027 — the new drops, the beefs, and the records the builders left behind.</p>
+          </div>
+        </article>
+          <article class="journal-post" data-kind="feature" data-cat="">
           <button type="button" class="post-toggle" aria-expanded="false"><span><span class="post-tag tag-feature">Feature</span><span class="post-title">Kush &amp; Orange Juice: The Free Tape That Trended Worldwide</span><span class="post-date">December 31, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button>
           <div class="post-body" hidden>
           <p>Some tapes spread. This one took over the whole internet for a day. On April 14, 2010, Pittsburgh's Wiz Khalifa released Kush &amp; Orange Juice, his eighth mixtape, as a free download through Taylor Gang Records and Rostrum Records. By the end of that day it was the No. 1 trending topic on Twitter under #kushandorangejuice, and "Kush and Orange Juice download" sat at No. 1 on Google's hot search trends. No radio push, no major-label rollout — a free tape from Pittsburgh, and the whole timeline was talking about it. That was the mixtape era at full power: give the music away, and let the people carry it further than money could.</p>
@@ -2337,7 +2352,7 @@
 
       <footer>
         <p class="foot-nav"><a href="#home" data-view-link="home">Catalog</a> · <a href="#about" data-view-link="about">About</a> · <a href="#journal" data-view-link="journal">Legendary Speaks</a> · <a href="#privacy" data-view-link="privacy">Privacy Policy</a> · <a href="#dmca" data-view-link="dmca">Copyright &amp; Takedown</a> · <a href="#contact" data-view-link="contact">Contact</a> · <a href="#submit" data-view-link="submit">Submit Your Tape</a> · © 2026 Legendary Mixtapes</p>
-        <p>Current library: <strong><span id="footerTapeCount">9,980</span> tapes · <span id="footerTrackCount">185,671</span> tracks</strong> · Build 187 · Updated December 31, 2026. If the number at the top of this page doesn't say 9,980, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
+        <p>Current library: <strong><span id="footerTapeCount">9,711</span> tapes · <span id="footerTrackCount">182,719</span> tracks</strong> · Build 188 · Updated January 1, 2027. If the number at the top of this page doesn't say 9,711, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
         <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
           <span class="ad-label">Advertisement</span>
           <p>Ad slot — footer. Google AdSense code goes here; no ads are loaded yet.</p>
@@ -2398,24 +2413,24 @@
       /* ——— Build 147 catalog, split for GitHub Pages ———
          The catalog data lives in data/chunk-01.js ... data/chunk-25.js,
          loaded in order below. This inline block only seeds the empty
-         arrays, the totals/shelf counts, and the window.MM shim the
+         arrays, the totals/shelf counts, and the window.LM shim the
          main script already uses — nothing is fetched at runtime. */
-      window.MM_TOTALS = {"tapes":9980,"tracks":185671,"searchOnly":318};
-      window.MM_SHELF_COUNTS = {"East Coast":{"n":1590,"so":124},"Dirty South":{"n":6895,"so":77},"Midwest":{"n":369,"so":63},"West Coast":{"n":353,"so":30},"R&B":{"n":378,"so":13},"Reggae / Dancehall":{"n":241,"so":0},"Party / Dance":{"n":110,"so":11},"Live":{"n":44,"so":0}};
-      window.MM_TAPES = [];
-      window.MM_TRACKLISTS = {};
-      window.MM = {
-        totals: window.MM_TOTALS,
-        shelfCounts: window.MM_SHELF_COUNTS,
+      window.LM_TOTALS = {"tapes":9711,"tracks":182719,"searchOnly":0};
+      window.LM_SHELF_COUNTS = {"East Coast":{"n":1489,"so":0},"Dirty South":{"n":6829,"so":0},"Midwest":{"n":314,"so":0},"West Coast":{"n":325,"so":0},"R&B":{"n":370,"so":0},"Reggae / Dancehall":{"n":241,"so":0},"Party / Dance":{"n":99,"so":0},"Live":{"n":44,"so":0}};
+      window.LM_TAPES = [];
+      window.LM_TRACKLISTS = {};
+      window.LM = {
+        totals: window.LM_TOTALS,
+        shelfCounts: window.LM_SHELF_COUNTS,
         chunksForShelf: function(){ return []; },
         ensure: function(){ return Promise.resolve(); },
         ensureAll: function(){ return Promise.resolve(); },
         loaded: function(){ return true; },
         allLoaded: function(){ return true; },
-        buildTapes: function(){ return window.MM_TAPES.slice(); },
+        buildTapes: function(){ return window.LM_TAPES.slice(); },
         buildTracklists: function(){
           var obj = {};
-          for (var k in window.MM_TRACKLISTS) obj[k] = window.MM_TRACKLISTS[k];
+          for (var k in window.LM_TRACKLISTS) obj[k] = window.LM_TRACKLISTS[k];
           return obj;
         }
       };
@@ -2451,8 +2466,8 @@
       // catalog inlined by the data layer above — every tape in
       // catalog order, every song-title list keyed by the tape's
       // position in TAPES. Nothing is fetched at runtime.
-      var TAPES = window.MM.buildTapes();
-      var TRACKLISTS = window.MM.buildTracklists();
+      var TAPES = window.LM.buildTapes();
+      var TRACKLISTS = window.LM.buildTracklists();
 
       var grid = document.getElementById('grid');
       var empty = document.getElementById('empty');
@@ -2470,7 +2485,6 @@
       var activeShelf = 'All';
       var activeEra = 'All';
       var searchCommitted = false;
-      var hideSearchOnly = false;
       var streamOnly = false;
       // Song-title search state for the current render: maps a tape's position
       // in TAPES to the track names that matched the query, and how many tapes
@@ -2480,7 +2494,7 @@
       // Build 148: paginated catalog state. The home page renders
       // only its 20-tape Mixtapes preview (homeSlice); the catalog,
       // shelf pages, search results, era filters and the Browse
-      // views render the filtered list one page of MM_PAGE_SIZE
+      // views render the filtered list one page of LM_PAGE_SIZE
       // tapes at a time, with true page numbers (see updatePager).
       // mmPageList is the list the pager is currently walking (set
       // by render() and by the browse views' paintGrid), mmPageShown
@@ -2490,7 +2504,7 @@
       // the tape indices behind a Browse view's grid (null when the
       // main render owns the grid), and mmLastSig resets the page
       // whenever the filter/search/sort combination changes.
-      var MM_PAGE_SIZE = 20;
+      var LM_PAGE_SIZE = 20;
       var mmPageList = [];
       var mmPageShown = 0;
       var mmCurrentPage = 1;
@@ -2499,6 +2513,7 @@
       var mmLastSig = '';
       var mmSliceActive = false;
       var homeSlice = true;
+      var mmHomeSlicePicks = null; // Build 188: this visit’s home 20
 
       // A tape is search-only when it has no Archive stream/download file:
       // its format is "Search Archive.org" and its link only searches the Archive.
@@ -2513,7 +2528,7 @@
       function tapeIsSearchOnly(t){
         return !!t && !t.dl && !t.stream && (t.format === 'Search Archive.org' || String(t.url || '').indexOf('/search?') !== -1);
       }
-      var searchOnlyTotal = (window.MM && MM.totals) ? MM.totals.searchOnly : TAPES.filter(tapeIsSearchOnly).length;
+      var searchOnlyTotal = 0; // Build 188: search-only cards removed from the catalog
       // Build 168: Stream only is the stream-card lane on its own.
       // Those cards are identified by the catalog format itself
       // ("Audiomack · free stream", "SoundCloud · free stream" or
@@ -2530,15 +2545,15 @@
       var streamOnlyTotal = TAPES.filter(tapeIsStreamOnly).length;
       function tapeMatchesAvailability(t){
         if (streamOnly) return tapeIsStreamOnly(t);
-        return !hideSearchOnly || !tapeIsSearchOnly(t);
+        return true;
       }
       // Exact total of listed tracks across the whole catalog: sum every
       // tape's listed track count, including search-only cards where a
       // count is listed. Tapes with tracks: null have no listed count
       // and contribute 0. Computed live from TAPES, like the tape count,
       // so it stays correct as tapes are added.
-      var totalTracks = (window.MM && MM.totals) ? MM.totals.tracks : TAPES.reduce(function(sum, t){ return sum + (typeof t.tracks === 'number' ? t.tracks : 0); }, 0);
-      function visibleTotal(){ return streamOnly ? streamOnlyTotal : (hideSearchOnly ? TAPES.length - searchOnlyTotal : TAPES.length); }
+      var totalTracks = (window.LM && LM.totals) ? LM.totals.tracks : TAPES.reduce(function(sum, t){ return sum + (typeof t.tracks === 'number' ? t.tracks : 0); }, 0);
+      function visibleTotal(){ return streamOnly ? streamOnlyTotal : TAPES.length; }
       function fmtNum(n){ return n.toLocaleString('en-US'); }
       function updateHeroCounts(){
         var heroN = document.getElementById('heroTapeCount');
@@ -2566,8 +2581,8 @@
       function updateShelfCounts(){
         document.querySelectorAll('[data-count-for]').forEach(function(el){
           var s = el.getAttribute('data-count-for');
-          var mc = (window.MM && MM.shelfCounts) ? MM.shelfCounts[s] : null;
-          var n = (mc && !streamOnly) ? (hideSearchOnly ? mc.n - mc.so : mc.n)
+          var mc = (window.LM && LM.shelfCounts) ? LM.shelfCounts[s] : null;
+          var n = (mc && !streamOnly) ? mc.n
             : TAPES.filter(function(t){ return t.shelf === s && tapeMatchesAvailability(t); }).length;
           el.textContent = n + (n === 1 ? ' tape' : ' tapes') + ' →';
         });
@@ -3432,6 +3447,15 @@
       // mid-flip.
       // opts: { flip, faceA, faceB, scene, count, htmlFor(i),
       //         prev, next }
+      // Build 188: every carousel/row deals a fresh hand per visit.
+      function mmShuffle(arr){
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--){
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
       function makeFlipTile(o){
         var N = o.count;
         var idx = 0;
@@ -3552,17 +3576,21 @@
         ];
         var FEATURED_EXCLUDED = /big freedia/i;
         var picks = [];
-        FEATURED_ORDER.forEach(function(want){
+        FEATURED_ORDER.forEach(function(want, rank){
           for (var i = 0; i < TAPES.length; i++){
             var t = TAPES[i];
             if (FEATURED_EXCLUDED.test(String(t.artist || ''))) continue;
             if (String(t.artist || '').indexOf(want.artist) !== -1 && String(t.title || '') === want.title){
-              picks.push({ t: t, i: i });
+              picks.push({ t: t, i: i, rank: rank });
               break;
             }
           }
         });
         if (!picks.length){ section.style.display = 'none'; return; }
+        // Build 188: a different featured tape up front every visit;
+        // the arrows still flip through the same newest-mainstream set.
+        var featStart = Math.floor(Math.random() * picks.length);
+        picks = picks.slice(featStart).concat(picks.slice(0, featStart));
         var slidesHTML = picks.map(function(x, n){
           var t = x.t;
           var idx = x.i;
@@ -3576,7 +3604,7 @@
             line = firstSent && firstSent.length > 3 ? firstSent : dstr;
           }
           if (line.length > 130) line = line.slice(0, 127).replace(/\s+\S*$/, '') + '…';
-          var tags = '<span class="tag hot">' + (n === 0 ? 'Newest release' : 'Fresh drop') + '</span>' +
+          var tags = '<span class="tag hot">' + (x.rank === 0 ? 'Newest release' : 'Fresh drop') + '</span>' +
             '<span class="tag region">' + esc(t.shelf) + '</span>' +
             (t.year ? '<span class="tag">' + t.year + '</span>' : '') +
             (t.tracks ? '<span class="tag">' + t.tracks + ' tracks</span>' : '');
@@ -4781,7 +4809,7 @@
             { artist: 'Lil Durk', title: 'Deep Thoughts' }
           ];
           var hotHTML = '';
-          HOT.forEach(function(w){ var p = resolve(w.artist, w.title); if (p) hotHTML += cardHTML(p.t); });
+          mmShuffle(HOT).forEach(function(w){ var p = resolve(w.artist, w.title); if (p) hotHTML += cardHTML(p.t); });
           hotEl.innerHTML = hotHTML;
         }
       })();
@@ -4847,6 +4875,21 @@
           if (p && !usedIdx[p.i]){ usedIdx[p.i] = 1; picks.push({ name: w.name, t: p.t, i: p.i }); }
         });
         if (!picks.length){ section.style.display = 'none'; return; }
+        // Build 188: featured artist rotates every 3 days — same
+        // face up front for every visitor in a 3-day window
+        // (America/New_York days), next artist next window. The
+        // arrows still flip through the whole spotlight set.
+        (function rotateArtistByWindow(){
+          var dayNum;
+          try {
+            var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York',
+              year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+            dayNum = Math.floor(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]) / 86400000);
+          } catch(e) { dayNum = Math.floor(Date.now() / 86400000); }
+          var start = Math.floor(dayNum / 3) % picks.length;
+          picks = picks.slice(start).concat(picks.slice(0, start));
+          window.__lmFeaturedArtist = picks[0].name;
+        })();
         var slidesHTML = picks.map(function(x){
           var t = x.t, idx = x.i;
           var kind = streamKind(t);
@@ -4909,7 +4952,9 @@
         function cards(list){ return list.map(function(t){ return cardHTML(t); }).join(''); }
         var newestEl = document.getElementById('secNewestGrid');
         if (newestEl){
-          newestEl.innerHTML = cards(TAPES.slice().sort(function(a, b){ return (b.year || 0) - (a.year || 0) || (b.tracks || 0) - (a.tracks || 0); }).slice(0, 6));
+          var newestYear = TAPES.reduce(function(m, t){ return Math.max(m, t.year || 0); }, 0);
+          var newestPool = TAPES.filter(function(t){ return (t.year || 0) >= newestYear; });
+          newestEl.innerHTML = cards(mmShuffle(newestPool).slice(0, 6));
         }
         // Build 161: Popular Artists — the flip tile from Build
         // 160, but the fixed twelve-name list is gone. Every
@@ -5078,7 +5123,7 @@
             { shelf: 'Live', name: 'Live & Direct' }
           ];
           function radioTileTape(shelf){
-            var firstInPool = null;
+            var withCover = [], firstInPool = null;
             for (var i = 0; i < TAPES.length; i++){
               var t = TAPES[i];
               if (shelf && t.shelf !== shelf) continue;
@@ -5086,11 +5131,12 @@
               var songs = (typeof TRACKLISTS !== 'undefined' && TRACKLISTS) ? TRACKLISTS[i] : null;
               if (!songs || !songs.length) continue;
               if (!firstInPool) firstInPool = t;
-              if (tapeCoverSrc(t)) return t;
+              if (tapeCoverSrc(t)) withCover.push(t);
             }
+            if (withCover.length) return withCover[Math.floor(Math.random() * withCover.length)];
             return firstInPool;
           }
-          var radioTileHTMLs = radioPlaylists.map(function(p){
+          var radioTileHTMLs = mmShuffle(radioPlaylists).map(function(p){
             var t = radioTileTape(p.shelf || null);
             var fb = t ? shelfCoverClass(t) : shelfCoverClass({ shelf: p.shelf });
             var colorCls = t ? t.color : 'c-gold';
@@ -5152,7 +5198,7 @@
       });
 
       function mmTotalPages(){
-        return Math.max(1, Math.ceil((mmPageList ? mmPageList.length : 0) / MM_PAGE_SIZE));
+        return Math.max(1, Math.ceil((mmPageList ? mmPageList.length : 0) / LM_PAGE_SIZE));
       }
       // Build 148: true pagination. The pager shows the current page
       // range plus Prev / page-number / Next controls. On the catalog
@@ -5169,7 +5215,7 @@
         // sorted or searched lists page in place with buttons, so
         // a page click never drops the visitor's filter.
         var pure = false;
-        try { pure = !q.value.trim() && activeEra === 'All' && !hideSearchOnly && !streamOnly && sortSel && sortSel.value === 'shelf'; } catch(e){}
+        try { pure = !q.value.trim() && activeEra === 'All' && !streamOnly && sortSel && sortSel.value === 'shelf'; } catch(e){}
         if (!pure) return null;
         if (activeShelf !== 'All') return '#shelf/' + encodeURIComponent(activeShelf) + '/';
         if (homeSlice) return null;
@@ -5187,8 +5233,8 @@
         if (!show){ if (info) info.textContent = ''; if (nums) nums.innerHTML = ''; return; }
         if (mmCurrentPage > pages) mmCurrentPage = pages;
         if (mmCurrentPage < 1) mmCurrentPage = 1;
-        var start = (mmCurrentPage - 1) * MM_PAGE_SIZE + 1;
-        var end = Math.min(mmCurrentPage * MM_PAGE_SIZE, total);
+        var start = (mmCurrentPage - 1) * LM_PAGE_SIZE + 1;
+        var end = Math.min(mmCurrentPage * LM_PAGE_SIZE, total);
         if (info) info.textContent = 'Page ' + fmtNum(mmCurrentPage) + ' of ' + fmtNum(pages) + ' — showing tapes ' + fmtNum(start) + '–' + fmtNum(end) + ' of ' + fmtNum(total);
         if (nums){
           var base = pagerBase();
@@ -5225,8 +5271,8 @@
         var pages = mmTotalPages();
         if (mmCurrentPage > pages) mmCurrentPage = pages;
         if (mmCurrentPage < 1) mmCurrentPage = 1;
-        var start = (mmCurrentPage - 1) * MM_PAGE_SIZE;
-        grid.innerHTML = list.slice(start, start + MM_PAGE_SIZE).map(cardHTML).join('');
+        var start = (mmCurrentPage - 1) * LM_PAGE_SIZE;
+        grid.innerHTML = list.slice(start, start + LM_PAGE_SIZE).map(cardHTML).join('');
         revealCards(grid);
         empty.classList.toggle('show', list.length === 0);
         if (typeof markPlayingButtons === 'function') markPlayingButtons();
@@ -5252,7 +5298,7 @@
           // the tape's own link — a re-render must not stamp the
           // catalog / shelf address back over it.
           if (mmTapeHashOn) return;
-          var pure = !q.value.trim() && activeEra === 'All' && !hideSearchOnly && !streamOnly && sortSel && sortSel.value === 'shelf';
+          var pure = !q.value.trim() && activeEra === 'All' && !streamOnly && sortSel && sortSel.value === 'shelf';
           if (!pure) return;
           if (activeShelf !== 'All'){
             history.replaceState(null, '', '#shelf/' + encodeURIComponent(activeShelf) + (mmCurrentPage > 1 ? '/' + mmCurrentPage : ''));
@@ -5335,24 +5381,25 @@
         // a shared address like #catalog/47 opens on page 47.
         var shelfSpecific = activeShelf !== 'All';
         var searching = searchCommitted && query !== '';
-        var isDefault = !shelfSpecific && activeEra === 'All' && !query && sortSel.value === 'shelf' && !hideSearchOnly && !streamOnly;
+        var isDefault = !shelfSpecific && activeEra === 'All' && !query && sortSel.value === 'shelf' && !streamOnly;
         var sliceMode = isDefault && homeSlice;
         mmSliceActive = sliceMode;
         mmBrowseIndices = null;
         mmPageList = list;
-        var sig = [query, activeShelf, activeEra, sortSel.value, hideSearchOnly ? '1' : '0', streamOnly ? '1' : '0', sliceMode ? 'slice' : 'page'].join('|');
+        var sig = [query, activeShelf, activeEra, sortSel.value, streamOnly ? '1' : '0', sliceMode ? 'slice' : 'page'].join('|');
         if (sig !== mmLastSig){ mmLastSig = sig; mmCurrentPage = 1; }
         if (mmPendingPage){ mmCurrentPage = mmPendingPage; mmPendingPage = 0; }
         if (sliceMode){
-          mmPageShown = Math.min(MM_PAGE_SIZE, list.length);
-          grid.innerHTML = list.slice(0, MM_PAGE_SIZE).map(cardHTML).join('');
+          if (!mmHomeSlicePicks) mmHomeSlicePicks = mmShuffle(list).slice(0, LM_PAGE_SIZE);
+          mmPageShown = Math.min(LM_PAGE_SIZE, mmHomeSlicePicks.length);
+          grid.innerHTML = mmHomeSlicePicks.map(cardHTML).join('');
         } else {
-          var pages = Math.max(1, Math.ceil(list.length / MM_PAGE_SIZE));
+          var pages = Math.max(1, Math.ceil(list.length / LM_PAGE_SIZE));
           if (mmCurrentPage > pages) mmCurrentPage = pages;
           if (mmCurrentPage < 1) mmCurrentPage = 1;
-          var start = (mmCurrentPage - 1) * MM_PAGE_SIZE;
-          mmPageShown = Math.min(MM_PAGE_SIZE, Math.max(0, list.length - start));
-          grid.innerHTML = list.slice(start, start + MM_PAGE_SIZE).map(cardHTML).join('');
+          var start = (mmCurrentPage - 1) * LM_PAGE_SIZE;
+          mmPageShown = Math.min(LM_PAGE_SIZE, Math.max(0, list.length - start));
+          grid.innerHTML = list.slice(start, start + LM_PAGE_SIZE).map(cardHTML).join('');
         }
         revealCards(grid);
         empty.classList.toggle('show', list.length === 0);
@@ -5395,52 +5442,42 @@
         if (activeEra === 'vet') label += ' \u00b7 Established Vets';
         if (activeEra === 'new') label += ' \u00b7 New & Upcoming';
         if (streamOnly) label += ' \u00b7 Stream only';
-        else if (hideSearchOnly) label += ' \u00b7 Search-only hidden';
         if (searching) label += ' \u00b7 Search: \u201c' + q.value.trim() + '\u201d';
         var total = visibleTotal();
         if (sliceMode){
-          countline.textContent = 'Home \u2014 the Mixtapes section below shows ' + mmPageShown + ' of ' + fmtNum(list.length) + ' tapes. \u201cSee all\u201d opens the full catalog.';
-        } else if (list.length > MM_PAGE_SIZE){
-          countline.textContent = 'Page ' + mmCurrentPage + ' of ' + fmtNum(Math.ceil(list.length / MM_PAGE_SIZE)) + ' \u2014 showing ' + fmtNum(mmPageShown) + ' of ' + fmtNum(list.length) + ' tapes' + label;
+          countline.textContent = '';
+          countline.hidden = true;
+        } else if (list.length > LM_PAGE_SIZE){
+          countline.hidden = false;
+          countline.textContent = 'Page ' + mmCurrentPage + ' of ' + fmtNum(Math.ceil(list.length / LM_PAGE_SIZE)) + ' \u2014 showing ' + fmtNum(mmPageShown) + ' of ' + fmtNum(list.length) + ' tapes' + label;
         } else if (list.length === total && !label){
           countline.textContent = 'Showing all ' + fmtNum(list.length) + ' tapes \u2014 every region, vets and new artists, plus R&B, Party / Dance, Reggae / Dancehall and Live';
         } else if (streamOnly && list.length === total && activeShelf === 'All' && activeEra === 'All' && !searching){
-          countline.textContent = 'Showing all ' + fmtNum(list.length) + ' stream-only tapes \u2014 download and search-only tapes hidden';
-        } else if (!streamOnly && hideSearchOnly && list.length === total && activeShelf === 'All' && activeEra === 'All' && !searching){
-          countline.textContent = 'Showing all ' + fmtNum(list.length) + ' streamable / downloadable tapes \u2014 ' + searchOnlyTotal + ' search-only hidden';
+          countline.textContent = 'Showing all ' + fmtNum(list.length) + ' stream-only tapes';
         } else {
           countline.textContent = 'Showing ' + fmtNum(list.length) + ' of ' + fmtNum(total) + ' tapes' + label;
         }
+        if (!sliceMode) countline.hidden = false;
         updatePager();
         syncPageHash();
         updateHeroCounts();
         if (typeof markPlayingButtons === 'function') markPlayingButtons();
       }
 
-      var hideSearchOnlyBtn = document.getElementById('hideSearchOnlyBtn');
       var streamOnlyBtn = document.getElementById('streamOnlyBtn');
-      var hideSearchOnlyNote = document.getElementById('hideSearchOnlyNote');
+      var availabilityNote = document.getElementById('availabilityNote');
       function syncAvailabilityToggles(){
-        if (hideSearchOnlyBtn) hideSearchOnlyBtn.setAttribute('aria-pressed', hideSearchOnly ? 'true' : 'false');
         if (streamOnlyBtn) streamOnlyBtn.setAttribute('aria-pressed', streamOnly ? 'true' : 'false');
-        if (hideSearchOnlyNote){
-          hideSearchOnlyNote.textContent = streamOnly
-            ? 'Showing ' + fmtNum(streamOnlyTotal) + ' stream-only tapes from Audiomack, SoundCloud, Bandcamp, Mixcloud, YouTube and TopMixtapes — download and search-only tapes are hidden.'
-            : (hideSearchOnly
-              ? 'Hiding ' + searchOnlyTotal + ' search-only tapes — showing only tapes with a stream or download file.'
-              : searchOnlyTotal + ' of ' + fmtNum(TAPES.length) + ' tapes are search-only (no stream/download file yet). Hide them, or use Stream only for the ' + fmtNum(streamOnlyTotal) + ' stream cards on Audiomack, SoundCloud, Bandcamp, Mixcloud, YouTube and TopMixtapes.');
+        if (availabilityNote){
+          availabilityNote.textContent = streamOnly
+            ? 'Showing ' + fmtNum(streamOnlyTotal) + ' stream-only tapes from Audiomack, SoundCloud, Bandcamp, Mixcloud, YouTube and TopMixtapes.'
+            : 'Every tape in the crates plays or downloads. Stream only pulls the ' + fmtNum(streamOnlyTotal) + ' stream cards on Audiomack, SoundCloud, Bandcamp, Mixcloud, YouTube and TopMixtapes.';
         }
       }
       function applyAvailabilityChange(){
         syncAvailabilityToggles();
         updateShelfCounts();
         render();
-      }
-      if (hideSearchOnlyBtn){
-        hideSearchOnlyBtn.addEventListener('click', function(){
-          hideSearchOnly = !hideSearchOnly;
-          applyAvailabilityChange();
-        });
       }
       if (streamOnlyBtn){
         streamOnlyBtn.addEventListener('click', function(){
@@ -5700,7 +5737,7 @@
       // the catalog holds no future-dated / upcoming tapes and no
       // tapes marked as premieres, so the menu has no such entries.
       (function(){
-        var ADDED_RANGES = [[0,'2026-11-24'],[316,'2026-11-25'],[362,'2026-11-26'],[3320,'2026-11-27'],[3395,'2026-11-28'],[3436,'2026-11-29'],[3662,'2026-11-30'],[4803,'2026-12-01'],[4843,'2026-12-02'],[4865,'2026-12-03'],[4871,'2026-12-04']];
+        var ADDED_RANGES = [[0,'2026-11-24'],[307,'2026-11-25'],[343,'2026-11-26'],[3293,'2026-11-27'],[3364,'2026-11-28'],[3397,'2026-11-29'],[3591,'2026-11-30'],[4534,'2026-12-01'],[4574,'2026-12-02'],[4596,'2026-12-03'],[4602,'2026-12-04']];
         var TODAY = '2026-12-04';
         var WEEK_START = '2026-11-28'; // seven days back from Dec 4, inclusive
         function addedDate(idx){
@@ -5852,9 +5889,9 @@
             mmPageList = list;
             mmSliceActive = false;
             mmCurrentPage = 1;
-            mmPageShown = Math.min(MM_PAGE_SIZE, list.length);
+            mmPageShown = Math.min(LM_PAGE_SIZE, list.length);
           } catch(e){}
-          grid.innerHTML = list.slice(0, MM_PAGE_SIZE).map(cardHTML).join('');
+          grid.innerHTML = list.slice(0, LM_PAGE_SIZE).map(cardHTML).join('');
           if (typeof revealCards === 'function') revealCards(grid);
           empty.classList.toggle('show', list.length === 0);
           if (typeof markPlayingButtons === 'function') markPlayingButtons();
@@ -5944,7 +5981,7 @@
         }
         function viewFeatured(){
           var idxs = featuredIndices().filter(availOk);
-          showGridView(idxs, 'The Chosen Ones', 'The same tapes as the featured carousel — the newest mainstream releases in the crates, in the same order.');
+          showGridView(idxs, 'The Chosen Ones', 'The featured tapes — the newest mainstream releases in the crates.');
         }
         function vaultIndices(year){
           var idxs = [];
@@ -6125,7 +6162,7 @@
             return;
           }
           if (e.target.closest('.shelf-card') || e.target.closest('#eraChips') ||
-              e.target.closest('#hideSearchOnlyBtn') || e.target.closest('#streamOnlyBtn') || e.target.closest('#backAllBtn')) resetBrowseChrome();
+              e.target.closest('#streamOnlyBtn') || e.target.closest('#backAllBtn')) resetBrowseChrome();
         });
         if (qEl) qEl.addEventListener('input', resetBrowseChrome);
         if (sortSel) sortSel.addEventListener('change', resetBrowseChrome);
@@ -6363,8 +6400,8 @@
   var accountsOn = FIREBASE_CONFIG.apiKey.indexOf('PASTE_') !== 0;
 
   var LS_KEY = 'lm-playlists-v1';
-  var TAPES = window.MM_TAPES || [];
-  var TRACKLISTS = window.MM_TRACKLISTS || {};
+  var TAPES = window.LM_TAPES || [];
+  var TRACKLISTS = window.LM_TRACKLISTS || {};
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -6395,6 +6432,16 @@
     store.playlists.push(p); save(); return p;
   }
   /* Track ref: { tape: catalog index, id: archive id, ti: track index, title } — references only, no audio. */
+  /* Build 188: catalog indices shifted when search-only cards were
+     removed — re-point stored refs at their tape by Archive id. */
+  function remapRefsById(){
+    var byId = {};
+    TAPES.forEach(function(t, i){ var id = tapeIdFromUrl(t.url); if (id && !(id in byId)) byId[id] = i; });
+    store.playlists.forEach(function(p){
+      (p.tracks || []).forEach(function(r){ if (r.id && r.id in byId) r.tape = byId[r.id]; });
+    });
+  }
+  remapRefsById();
   function addRefs(playlist, refs){
     var added = 0;
     refs.forEach(function(r){
@@ -6619,7 +6666,7 @@
       (cards ? '<div class="lm-pl-cards">' + cards + '</div>'
              : '<p class="lm-pl-note" style="margin-top:18px">No playlists yet. Tap <strong>+ Playlist</strong> ' +
                'on any tape that streams here, or make one above and add tracks from a tape’s tracklist. ' +
-               'Only tapes that stream in this site’s player can go in a playlist — search-only tapes and ' +
+               'Only tapes that stream in this site’s player can go in a playlist — tapes that stream elsewhere and ' +
                'tapes that stream on Audiomack or SoundCloud can’t queue here.</p>');
     wireAccountButtons();
     root.querySelector('#lmCreateBtn').addEventListener('click', function(){
@@ -6713,7 +6760,7 @@
 
   /* ===== Share links: #playlist/<base64url name + track refs> ===== */
   function encodeShare(p){
-    var payload = { n: p.name, t: p.tracks.map(function(r){ return [r.tape, r.ti, r.title]; }) };
+    var payload = { n: p.name, t: p.tracks.map(function(r){ return [r.tape, r.ti, r.title, r.id]; }) };
     var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
       .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
     return 'https://legendarymixtapes.com/#playlist/' + b64;
@@ -6722,9 +6769,12 @@
     var b64 = code.replace(/-/g,'+').replace(/_/g,'/');
     while (b64.length % 4) b64 += '=';
     var payload = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    var byId = {};
+    TAPES.forEach(function(t, i){ var id = tapeIdFromUrl(t.url); if (id && !(id in byId)) byId[id] = i; });
     var tracks = (payload.t || []).map(function(a){
-      var t = TAPES[a[0]]; if (!t || queueBlockReason(t)) return null;
-      return { tape: a[0], id: tapeIdFromUrl(t.url), ti: a[1], title: a[2] };
+      var idx = (a[3] && a[3] in byId) ? byId[a[3]] : a[0];
+      var t = TAPES[idx]; if (!t || queueBlockReason(t)) return null;
+      return { tape: idx, id: tapeIdFromUrl(t.url), ti: a[1], title: a[2] };
     }).filter(Boolean);
     return { name: String(payload.n || 'Shared playlist').slice(0,80), tracks: tracks };
   }
@@ -6902,7 +6952,7 @@
           (d.tracks || []).forEach(function(r){ if (!seen[r.id + '|' + r.ti]) byId[doc.id].tracks.push(r); });
         }
       });
-      saveLocal(); fbPush(); renderPlaylists();
+      remapRefsById(); saveLocal(); fbPush(); renderPlaylists();
       toast('Signed in — playlists backed up and synced');
     }).catch(function(){});
   }
